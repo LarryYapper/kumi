@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUMI | B2B Montážní pomůcky a příslušenství</title>
+
+  <!-- Favicon & Social Share Image -->
+  <link rel="icon" type="image/x-icon" href="KUMI%20logo_favicon.ico?v=3" />
+  <link rel="shortcut icon" type="image/x-icon" href="KUMI%20logo_favicon.ico?v=3" />
+  <link rel="apple-touch-icon" href="KUMI%20logo_full.png" />
+  <meta property="og:image" content="KUMI%20logo_full.png" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tally.so Embed Script -->
+  <script async src="https://tally.so/widgets/embed.js"></script>
+  
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Custom Tailwind Config for Brand Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kumi: {
+              brown: '#3E2723',
+              brownDark: '#2C1B18',
+              brownLight: '#4E342E',
+              yellow: '#FFB300',
+              yellowHover: '#FFC107',
+              ivory: '#FAF8F5',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth transitions and custom scrollbar */
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #3E2723;
+      color: #FAF8F5;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Page Flip Animation for Demo Catalog */
+    .flip-page-enter {
+      animation: pageFlipIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageFlipIn {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-8deg) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) scale(1);
+      }
+    }
+
+    /* Subtle workshop grid pattern on landing background */
+    .bg-workshop-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 179, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 179, 0, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-kumi-yellow selection:text-kumi-brown">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: MAIN LANDING PAGE                                             -->
+  <!-- ===================================================================== -->
+  <main id="view-landing" class="min-h-screen w-full bg-kumi-brown bg-workshop-grid flex flex-col justify-between items-center px-4 py-8 sm:px-6 sm:py-12 transition-opacity duration-200">
+    
+    <!-- Top subtle B2B badge -->
+    <header class="w-full max-w-2xl flex justify-center mb-6 sm:mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-kumi-brownDark/80 border border-kumi-yellow/25 text-xs font-medium tracking-wider uppercase text-kumi-yellow">
+        <span class="w-2 h-2 rounded-full bg-kumi-yellow animate-pulse"></span>
+        B2B Objednávkový portál
+      </div>
+    </header>
+
+    <!-- Center Brand Card / Hero Block -->
+    <section class="w-full max-w-xl my-auto py-4 sm:py-6 flex flex-col items-center text-center">
+      
+      <!-- KUMI Main PNG Logo (Compact Square Badge) -->
+      <div class="mb-7 rounded-2xl overflow-hidden shadow-2xl border-2 border-kumi-yellow/35">
+        <img 
+          src="KUMI%20logo_full.png" 
+          alt="KUMI Logo" 
+          class="w-28 h-28 sm:w-36 sm:h-36 object-cover select-none block"
+        />
+      </div>
+
+      <!-- Czech Subtitle -->
+      <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-kumi-ivory tracking-tight leading-snug max-w-md mb-3">
+        Profesionální 3D tištěné montážní pomůcky a příslušenství
+      </h1>
+      <p class="text-sm sm:text-base text-kumi-ivory/75 max-w-md mb-9 leading-relaxed">
+        Zakázková výroba stěrek, podložek pod panty a krytek kartuší pro montážní firmy a truhláře.
+      </p>
+
+      <!-- Two Primary Action Buttons -->
+      <div class="w-full max-w-md mb-6 sm:mb-8 flex flex-col sm:flex-row gap-4">
+        
+        <!-- Button 1: Tally Order Form (Primary Sunflower Yellow CTA) -->
+        <button 
+          type="button"
+          onclick="switchView('order')"
+          class="flex-1 group relative inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-kumi-yellow hover:bg-kumi-yellowHover active:scale-[0.99] text-kumi-brown font-bold text-base shadow-lg shadow-black/25 transition-all duration-150 cursor-pointer"
+        >
+          <!-- Order Checklist Icon -->
+          <svg class="w-5 h-5 shrink-0 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="m9 14 2 2 4-4"/>
+          </svg>
+          <span>Objednávkový formulář</span>
+        </button>
+
+        <!-- Button 2: Flippable PDF Catalog (Secondary Outlined CTA) -->
+        <button 
+          type="button"
+          onclick="switchView('catalog')"
+          class="flex-1 group inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-transparent hover:bg-kumi-yellow active:scale-[0.99] text-kumi-yellow hover:text-kumi-brown border-2 border-kumi-yellow font-bold text-base transition-all duration-150 cursor-pointer"
+        >
+          <!-- Book / Catalog Icon -->
+          <svg class="w-5 h-5 shrink-0 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>Katalog produktů</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="w-full max-w-2xl pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-kumi-ivory/65 text-center">
+      <span>B2B odběr na fakturu • Rychlá výroba na zakázku</span>
+      <span class="text-kumi-yellow/90 font-medium">KUMI Tools © 2026</span>
+    </footer>
+  </main>
+
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: EMBEDDED TALLY ORDER FORM                                     -->
+  <!-- ===================================================================== -->
+  <section id="view-order" class="hidden fixed inset-0 z-40 flex flex-col bg-kumi-ivory">
+    
+    <!-- Sticky Top Navigation Bar -->
+    <nav class="h-14 shrink-0 bg-kumi-brown text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
+      <button 
+        type="button"
+        onclick="switchView('landing')"
+        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-kumi-ivory hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-kumi-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+        </svg>
+        <span>Zpět na úvod</span>
+      </button>
+
+      <!-- Center Title with Rectangular Cropped Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0">
+          <img 
+            src="KUMI%20logo_full.png" 
+            alt="KUMI" 
+            class="w-full h-full object-cover object-center select-none block"
+          />
+        </div>
+        <span class="hidden sm:inline text-kumi-ivory/40">|</span>
+        <span class="hidden sm:inline text-xs sm:text-sm text-kumi-yellow font-medium">Objednávkový formulář</span>
+      </div>
+
+      <!-- Quick Switcher to Catalog -->
+      <button 
+        type="button"
+        onclick="switchView('catalog')"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-kumi-yellow/60 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>Katalog</span>
+      </button>
+    </nav>
+
+    <!-- Full-Height Tally Form Iframe Container -->
+    <div class="relative flex-1 w-full h-full bg-kumi-ivory overflow-hidden">
+      <iframe 
+        id="tally-iframe"
+        data-tally-src="https://tally.so/r/OQX7RR" 
+        src="https://tally.so/r/OQX7RR"
+        width="100%" 
+        height="100%" 
+        frameborder="0" 
+        marginheight="0" 
+        marginwidth="0" 
+        title="Objednávkový formulář"
+        class="w-full h-full border-0"
+      ></iframe>
+    </div>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: FLIPPABLE PDF CATALOG VIEW                                    -->
+  <!-- ===================================================================== -->
+  <section id="view-catalog" class="hidden fixed inset-0 z-40 flex flex-col bg-kumi-brownDark text-kumi-ivory">
+    
+    <!-- Sticky Top Navigation Bar -->
+    <nav class="h-14 shrink-0 bg-kumi-brown text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
+      <button 
+        type="button"
+        onclick="switchView('landing')"
+        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-kumi-ivory hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-kumi-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+        </svg>
+        <span>Zpět na úvod</span>
+      </button>
+
+      <!-- Center Title with Rectangular Cropped Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0">
+          <img 
+            src="KUMI%20logo_full.png" 
+            alt="KUMI" 
+            class="w-full h-full object-cover object-center select-none block"
+          />
+        </div>
+        <span class="hidden sm:inline text-kumi-ivory/40">|</span>
+        <span class="hidden sm:inline text-xs sm:text-sm text-kumi-yellow font-medium">Katalog produktů</span>
+      </div>
+
+      <!-- Quick Switcher to Order Form -->
+      <button 
+        type="button"
+        onclick="switchView('order')"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+          <rect x="9" y="3" width="6" height="4" rx="1"/>
+          <path d="m9 14 2 2 4-4"/>
+        </svg>
+        <span>Objednat</span>
+      </button>
+    </nav>
+
+    <!-- Catalog Viewer Area -->
+    <div class="flex-1 w-full overflow-hidden flex flex-col items-center justify-center p-2 sm:p-4">
+      
+      <!-- Embedded Heyzine Flippable PDF Catalog -->
+      <iframe 
+        allowfullscreen 
+        allow="autoplay; fullscreen; clipboard-write" 
+        scrolling="no" 
+        class="fp-iframe w-full h-full max-w-6xl rounded-xl border border-white/15 shadow-2xl bg-kumi-brown" 
+        src="https://heyzine.com/flip-book/1fe7507579.html"
+        title="KUMI Katalog produktů"
+      ></iframe>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE VIEW SWITCHING SCRIPT                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // View Switching with URL Hash Support (#objednavka / #katalog)
+    function switchView(viewName) {
+      const landing = document.getElementById('view-landing');
+      const order = document.getElementById('view-order');
+      const catalog = document.getElementById('view-catalog');
+
+      landing.classList.add('hidden');
+      order.classList.add('hidden');
+      catalog.classList.add('hidden');
+
+      if (viewName === 'order') {
+        order.classList.remove('hidden');
+        window.history.replaceState(null, '', '#objednavka');
+        // Ensure Tally embeds load cleanly if initialized dynamically
+        if (typeof Tally !== 'undefined') {
+          Tally.loadEmbeds();
+        }
+      } else if (viewName === 'catalog') {
+        catalog.classList.remove('hidden');
+        window.history.replaceState(null, '', '#katalog');
+      } else {
+        landing.classList.remove('hidden');
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    }
+
+    // Handle initial hash on page load (e.g. if you share direct link kumitools.cz/#objednavka)
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#objednavka' || hash === '#order') {
+        switchView('order');
+      } else if (hash === '#katalog' || hash === '#catalog') {
+        switchView('catalog');
+      }
+    });
+  </script>
+</body>
+</html>
