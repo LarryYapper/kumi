@@ -385,12 +385,12 @@
       </button>
     </nav>
 
-    <!-- Scrollable Contact Content Area -->
-    <div class="flex-1 w-full overflow-y-auto flex flex-col items-center justify-center px-4 py-8 sm:py-12">
-      <div class="w-full max-w-2xl">
+    <!-- Scrollable Contact Content Area (uses my-auto on inner wrapper so tall mobile content never clips under navbar) -->
+    <div class="flex-1 w-full overflow-y-auto px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-16 flex flex-col items-center">
+      <div class="w-full max-w-2xl my-auto">
         
         <!-- Section Header -->
-        <div class="text-center mb-8">
+        <div class="text-center mb-8 sm:mb-10">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-kumi-brownDark/80 border border-kumi-yellow/25 text-xs font-medium tracking-wider uppercase text-kumi-yellow mb-3">
             Přímý kontakt & fakturace
           </div>
@@ -523,17 +523,17 @@
             <div class="flex items-center gap-3 w-full sm:w-auto">
               <button 
                 type="button"
+                onclick="switchView('order')"
+                class="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              >
+                Objednat
+              </button>
+              <button 
+                type="button"
                 onclick="switchView('catalog')"
                 class="flex-1 sm:flex-initial px-4 py-2 rounded-lg border border-kumi-yellow/60 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
               >
                 Prohlédnout katalog
-              </button>
-              <button 
-                type="button"
-                onclick="switchView('order')"
-                class="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-              >
-                Přejít k objednávce
               </button>
             </div>
           </div>
