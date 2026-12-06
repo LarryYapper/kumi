@@ -203,15 +203,21 @@
         <span>Zpět na úvod</span>
       </button>
 
-      <!-- Center Title with Rectangular Cropped Logo -->
+      <!-- Center Title with Clickable Rectangular Cropped Logo -->
       <div class="flex items-center gap-2.5">
-        <div class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0">
+        <button
+          type="button"
+          onclick="switchView('landing')"
+          title="Zpět na úvod"
+          aria-label="Zpět na úvod"
+          class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-kumi-yellow"
+        >
           <img 
             src="KUMI%20logo_full.png" 
             alt="KUMI" 
             class="w-full h-full object-cover object-center select-none block"
           />
-        </div>
+        </button>
         <span class="hidden sm:inline text-kumi-ivory/40">|</span>
         <span class="hidden sm:inline text-xs sm:text-sm text-kumi-yellow font-medium">Objednávkový formulář</span>
       </div>
@@ -246,6 +252,52 @@
 
     <!-- Full-Height Tally Form Iframe Container -->
     <div class="relative flex-1 w-full h-full bg-kumi-ivory overflow-hidden">
+      
+      <!-- Mobile Desktop-Recommended Overlay -->
+      <div id="order-mobile-overlay" class="md:hidden absolute inset-0 z-20 bg-kumi-brown bg-workshop-grid text-kumi-ivory flex flex-col items-center justify-center px-6 py-8 text-center">
+        <div class="w-full max-w-sm rounded-2xl bg-kumi-brownDark/95 border border-kumi-yellow/30 p-6 sm:p-7 shadow-2xl flex flex-col items-center">
+          <div class="w-14 h-14 rounded-2xl bg-kumi-yellow/15 border border-kumi-yellow/35 flex items-center justify-center text-kumi-yellow mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          
+          <h2 class="text-lg font-bold text-kumi-ivory mb-3">
+            Doporučujeme použít počítač
+          </h2>
+          <p class="text-sm text-kumi-ivory/85 leading-relaxed mb-6">
+            Uživatelské prostředí nejlépe funguje na počítači. Prosíme, dokončete objednávku přes počítač. Děkujeme.
+          </p>
+
+          <div class="w-full flex flex-col gap-2.5">
+            <button
+              type="button"
+              onclick="switchView('catalog')"
+              class="w-full px-4 py-3 rounded-xl bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown font-bold text-sm transition-colors cursor-pointer"
+            >
+              Prohlédnout katalog produktů
+            </button>
+            <button
+              type="button"
+              onclick="switchView('contact')"
+              class="w-full px-4 py-3 rounded-xl border border-kumi-yellow/60 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown font-semibold text-sm transition-colors cursor-pointer"
+            >
+              Kontakt a fakturační údaje
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="document.getElementById('order-mobile-overlay').classList.add('hidden')"
+            class="mt-5 text-xs text-kumi-ivory/55 hover:text-kumi-ivory underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            Přesto otevřít formulář na mobilu
+          </button>
+        </div>
+      </div>
+
       <iframe 
         id="tally-iframe"
         data-tally-src="https://tally.so/r/OQX7RR" 
@@ -280,15 +332,21 @@
         <span>Zpět na úvod</span>
       </button>
 
-      <!-- Center Title with Rectangular Cropped Logo -->
+      <!-- Center Title with Clickable Rectangular Cropped Logo -->
       <div class="flex items-center gap-2.5">
-        <div class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0">
+        <button
+          type="button"
+          onclick="switchView('landing')"
+          title="Zpět na úvod"
+          aria-label="Zpět na úvod"
+          class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-kumi-yellow"
+        >
           <img 
             src="KUMI%20logo_full.png" 
             alt="KUMI" 
             class="w-full h-full object-cover object-center select-none block"
           />
-        </div>
+        </button>
         <span class="hidden sm:inline text-kumi-ivory/40">|</span>
         <span class="hidden sm:inline text-xs sm:text-sm text-kumi-yellow font-medium">Katalog produktů</span>
       </div>
@@ -357,15 +415,21 @@
         <span>Zpět na úvod</span>
       </button>
 
-      <!-- Center Title with Rectangular Cropped Logo -->
+      <!-- Center Title with Clickable Rectangular Cropped Logo -->
       <div class="flex items-center gap-2.5">
-        <div class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0">
+        <button
+          type="button"
+          onclick="switchView('landing')"
+          title="Zpět na úvod"
+          aria-label="Zpět na úvod"
+          class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-kumi-yellow"
+        >
           <img 
             src="KUMI%20logo_full.png" 
             alt="KUMI" 
             class="w-full h-full object-cover object-center select-none block"
           />
-        </div>
+        </button>
         <span class="hidden sm:inline text-kumi-ivory/40">|</span>
         <span class="hidden sm:inline text-xs sm:text-sm text-kumi-yellow font-medium">Kontakt</span>
       </div>
@@ -385,7 +449,7 @@
       </button>
     </nav>
 
-    <!-- Scrollable Contact Content Area (uses my-auto on inner wrapper so tall mobile content never clips under navbar) -->
+    <!-- Scrollable Contact Content Area -->
     <div class="flex-1 w-full overflow-y-auto px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-16 flex flex-col items-center">
       <div class="w-full max-w-2xl my-auto">
         
@@ -562,6 +626,11 @@
 
       if (viewName === 'order') {
         order.classList.remove('hidden');
+        // Reset mobile desktop-notice overlay whenever order view is opened
+        const mobileOverlay = document.getElementById('order-mobile-overlay');
+        if (mobileOverlay) {
+          mobileOverlay.classList.remove('hidden');
+        }
         window.history.replaceState(null, '', '#objednavka');
         if (typeof Tally !== 'undefined') {
           Tally.loadEmbeds();
