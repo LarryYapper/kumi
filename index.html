@@ -80,6 +80,142 @@
         linear-gradient(to bottom, rgba(255, 179, 0, 0.04) 1px, transparent 1px);
       background-size: 36px 36px;
     }
+
+    /* Visually hidden utility (accessible to screen readers) */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Honeypot wrapper (hidden visually and from assistive tech) */
+    .claim-honeypot {
+      position: absolute;
+      inset-inline-start: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Modern form theming & accessible validation states */
+    #view-claim {
+      color-scheme: dark;
+      accent-color: #FFB300;
+    }
+
+    .claim-input {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      border-color: rgba(250, 248, 245, 0.4);
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    textarea.claim-input {
+      field-sizing: content;
+      width: 100%;
+      height: auto;
+      min-block-size: 4.5lh;
+      max-block-size: 14lh;
+      resize: vertical;
+    }
+
+    .claim-file-input {
+      font: inherit;
+      font-size: max(0.95rem, 0.95em);
+      min-height: 48px;
+      border-color: rgba(250, 248, 245, 0.4);
+    }
+
+    .claim-file-input::file-selector-button {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #3E2723;
+      background-color: #FFB300;
+      border: 0;
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      margin-inline-end: 0.85rem;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+
+    .claim-file-input::file-selector-button:hover {
+      background-color: #FFC107;
+    }
+
+    @media (pointer: coarse) {
+      .claim-input,
+      .claim-file-input,
+      .claim-radio-card {
+        min-height: 52px;
+      }
+    }
+
+    /* High-contrast keyboard focus indicators */
+    #view-claim :where(a:any-link, button, input, textarea, select):focus-visible {
+      outline: 3px solid #FFB300;
+      outline-offset: 2px;
+    }
+
+    /* Radio option cards highlight via modern :has(:checked) */
+    .claim-radio-card {
+      min-height: 48px;
+      border-color: rgba(250, 248, 245, 0.35);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .claim-radio-card:has(input:checked) {
+      border-color: #FFB300;
+      background-color: rgba(255, 179, 0, 0.14);
+    }
+
+    /* Post-interaction validation feedback (:user-invalid + fallback) */
+    .claim-error-msg {
+      display: none;
+      color: #FCA5A5;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      margin-top: 0.4rem;
+    }
+
+    .claim-input:is(:user-invalid, .user-invalid-fallback),
+    .claim-file-input.user-invalid-fallback {
+      border-color: #F87171;
+      background-color: rgba(248, 113, 113, 0.12);
+    }
+
+    .claim-input:is(:user-invalid, .user-invalid-fallback) ~ .claim-error-msg,
+    .claim-file-input.user-invalid-fallback ~ .claim-error-msg {
+      display: flex;
+    }
+
+    .claim-field-group:has(input:is(:user-invalid, .user-invalid-fallback)) .claim-error-msg,
+    .claim-field-group.is-group-invalid .claim-error-msg {
+      display: flex;
+    }
+
+    .claim-field-group.is-group-invalid .claim-radio-card {
+      border-color: rgba(248, 113, 113, 0.75);
+    }
+
+    .claim-checkbox-wrap:has(input:is(:user-invalid, .user-invalid-fallback)) {
+      border-color: #F87171;
+      background-color: rgba(248, 113, 113, 0.1);
+    }
+
+    .claim-checkbox-wrap:has(input:is(:user-invalid, .user-invalid-fallback)) .claim-error-msg {
+      display: flex;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-kumi-yellow selection:text-kumi-brown">
@@ -173,12 +309,20 @@
       <div class="flex items-center gap-3">
         <button
           type="button"
+          onclick="switchView('claim')"
+          class="text-kumi-ivory/80 hover:text-kumi-yellow underline underline-offset-4 transition-colors cursor-pointer"
+        >
+          Reklamace
+        </button>
+        <span class="text-white/25" aria-hidden="true">•</span>
+        <button
+          type="button"
           onclick="switchView('contact')"
           class="text-kumi-ivory/80 hover:text-kumi-yellow underline underline-offset-4 transition-colors cursor-pointer"
         >
           Kontakt
         </button>
-        <span class="text-white/25">•</span>
+        <span class="text-white/25" aria-hidden="true">•</span>
         <span class="text-kumi-yellow/90 font-medium">KUMI © 2026</span>
       </div>
     </footer>
@@ -191,7 +335,7 @@
   <section id="view-order" class="hidden fixed inset-0 z-40 flex flex-col bg-kumi-ivory">
     
     <!-- Sticky Top Navigation Bar -->
-    <nav class="h-14 shrink-0 bg-kumi-brown text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
+    <nav aria-label="Navigace objednávky" class="h-14 shrink-0 bg-kumi-brown text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
       <button 
         type="button"
         onclick="switchView('landing')"
@@ -320,7 +464,7 @@
   <section id="view-catalog" class="hidden fixed inset-0 z-40 flex flex-col bg-kumi-brownDark text-kumi-ivory">
     
     <!-- Sticky Top Navigation Bar -->
-    <nav class="h-14 shrink-0 bg-kumi-brown text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
+    <nav aria-label="Navigace katalogu" class="h-14 shrink-0 bg-kumi-brown text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
       <button 
         type="button"
         onclick="switchView('landing')"
@@ -403,7 +547,7 @@
   <section id="view-contact" class="hidden fixed inset-0 z-40 flex flex-col bg-kumi-brown bg-workshop-grid text-kumi-ivory">
     
     <!-- Sticky Top Navigation Bar -->
-    <nav class="h-14 shrink-0 bg-kumi-brownDark text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
+    <nav aria-label="Navigace kontaktu" class="h-14 shrink-0 bg-kumi-brownDark text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
       <button 
         type="button"
         onclick="switchView('landing')"
@@ -579,6 +723,40 @@
             </dl>
           </div>
 
+          <!-- Claims / Complaints Strip -->
+          <div class="p-6 sm:p-8 bg-kumi-brown/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-kumi-yellow mb-1.5 flex items-center gap-2">
+                <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M12 8v4"/>
+                  <path d="M12 16h.01"/>
+                </svg>
+                <span>Reklamace zboží</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-kumi-ivory/80 leading-relaxed">
+                Řešíte poškozený kus nebo nesrovnalost v dodávce? Využijte náš online formulář.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onclick="switchView('claim')"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-kumi-yellow/15 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown border border-kumi-yellow/50 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              >
+                <span>Reklamační formulář</span>
+              </button>
+              <a
+                href="reklamacni-rad.pdf"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-kumi-ivory/80 hover:text-kumi-yellow underline underline-offset-4 transition-colors"
+              >
+                <span>Reklamační řád (PDF)</span>
+              </a>
+            </div>
+          </div>
+
           <!-- Bottom Quick Action Strip -->
           <div class="px-6 py-4 sm:px-8 bg-kumi-brown/50 flex flex-col sm:flex-row items-center justify-between gap-3">
             <span class="text-xs sm:text-sm text-kumi-ivory/75">
@@ -609,41 +787,805 @@
 
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE VIEW SWITCHING & CLIPBOARD SCRIPT                         -->
+  <!-- VIEW 5: WARRANTY / COMPLAINT CLAIM FORM (#reklamace)                  -->
+  <!-- ===================================================================== -->
+  <section id="view-claim" class="hidden fixed inset-0 z-40 flex flex-col bg-kumi-brown bg-workshop-grid text-kumi-ivory">
+
+    <!-- Sticky Top Navigation Bar -->
+    <nav aria-label="Navigace reklamace" class="h-14 shrink-0 bg-kumi-brownDark text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
+      <button
+        type="button"
+        onclick="switchView('landing')"
+        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-kumi-ivory hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-kumi-yellow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+        </svg>
+        <span>Zpět na úvod</span>
+      </button>
+
+      <!-- Center Title with Clickable Rectangular Cropped Logo -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="switchView('landing')"
+          title="Zpět na úvod"
+          aria-label="Zpět na úvod"
+          class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.98] transition-all"
+        >
+          <img
+            src="KUMI%20logo_full.png"
+            alt="KUMI"
+            class="w-full h-full object-cover object-center select-none block"
+          />
+        </button>
+        <span class="hidden sm:inline text-kumi-ivory/40" aria-hidden="true">|</span>
+        <span class="hidden sm:inline text-xs sm:text-sm text-kumi-yellow font-medium">Reklamační formulář</span>
+      </div>
+
+      <!-- Quick Switchers -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          onclick="switchView('contact')"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-kumi-ivory/80 hover:text-kumi-yellow hover:bg-white/10 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+          title="Kontakt"
+        >
+          <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span class="hidden md:inline">Kontakt</span>
+        </button>
+        <button
+          type="button"
+          onclick="switchView('order')"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="m9 14 2 2 4-4"/>
+          </svg>
+          <span>Objednat</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Scrollable Claim Content Area -->
+    <div id="claim-scroll-container" class="flex-1 w-full overflow-y-auto px-4 pt-8 pb-14 sm:px-6 sm:pt-12 sm:pb-16 flex flex-col items-center">
+      <div class="w-full max-w-2xl">
+
+        <!-- Section Header -->
+        <div class="text-center mb-6 sm:mb-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-kumi-brownDark/80 border border-kumi-yellow/25 text-xs font-medium tracking-wider uppercase text-kumi-yellow mb-3">
+            Reklamace &amp; podpora
+          </div>
+          <h2 id="claim-heading" tabindex="-1" class="text-2xl sm:text-3xl font-bold text-kumi-ivory tracking-tight focus:outline-none">
+            Reklamační formulář
+          </h2>
+          <p class="text-sm sm:text-base text-kumi-ivory/80 mt-2 max-w-xl mx-auto leading-relaxed">
+            Omlouváme se za případné komplikace. Vyplňte prosím formulář níže – reklamaci zaevidujeme a co nejdříve se vám ozveme s řešením.
+          </p>
+        </div>
+
+        <!-- Complaint Policy (Reklamační řád) Reference Banner -->
+        <div class="mb-6 rounded-2xl bg-kumi-brownDark/85 border border-kumi-yellow/30 p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow flex items-center justify-center mt-0.5">
+              <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-kumi-ivory">Reklamační řád</h3>
+              <p class="text-xs sm:text-sm text-kumi-ivory/75 leading-relaxed mt-0.5">
+                Podrobné podmínky reklamace, postupy a lhůty najdete v našem reklamačním řádu.
+              </p>
+            </div>
+          </div>
+          <a
+            href="reklamacni-rad.pdf"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-kumi-yellow/70 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown text-xs sm:text-sm font-semibold transition-colors shrink-0"
+          >
+            <span>Zobrazit reklamační řád (PDF)</span>
+            <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Claim Form Card -->
+        <div id="claim-form-card" class="rounded-2xl bg-kumi-brownDark/90 border border-white/10 shadow-2xl overflow-hidden">
+          <form
+            id="claim-form"
+            action="https://formsubmit.co/filip@kumidilna.cz"
+            method="POST"
+            enctype="multipart/form-data"
+            aria-labelledby="claim-heading"
+            novalidate
+            class="divide-y divide-white/10"
+          >
+            <!-- FormSubmit Configuration Fields -->
+            <input type="hidden" name="_subject" value="Nová reklamace | KUMI" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value="https://kumidilna.cz/#reklamace-odeslano" />
+
+            <!-- Honeypot Anti-Spam Field -->
+            <div class="claim-honeypot" aria-hidden="true">
+              <label for="claim-honey">Nevyplňujte toto pole</label>
+              <input type="text" id="claim-honey" name="_honey" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- SECTION 1: Contact Details -->
+            <fieldset class="p-6 sm:p-8 border-0 m-0">
+              <legend class="text-xs font-semibold uppercase tracking-wider text-kumi-yellow mb-5 flex items-center gap-2 w-full">
+                <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>1. Kontaktní údaje</span>
+              </legend>
+
+              <p class="text-xs text-kumi-ivory/70 mb-5">
+                Pole označená <span class="text-kumi-yellow font-bold" aria-hidden="true">*</span> jsou povinná.
+              </p>
+
+              <div class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Full Name -->
+                  <div class="flex flex-col">
+                    <label for="claim-name" class="text-sm font-semibold text-kumi-ivory mb-1.5">
+                      Jméno a příjmení <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="claim-name"
+                      name="Jméno a příjmení"
+                      required
+                      maxlength="120"
+                      autocomplete="name"
+                      enterkeyhint="next"
+                      data-error="claim-name-error"
+                      placeholder="Jan Novák"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                    <div id="claim-name-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Zadejte prosím své jméno a příjmení.</span>
+                    </div>
+                  </div>
+
+                  <!-- Company / IČO -->
+                  <div class="flex flex-col">
+                    <label for="claim-company" class="text-sm font-semibold text-kumi-ivory mb-1.5">
+                      Firma / IČO <span class="text-xs font-normal text-kumi-ivory/65">(volitelné)</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="claim-company"
+                      name="Firma / IČO"
+                      maxlength="160"
+                      autocomplete="organization"
+                      enterkeyhint="next"
+                      placeholder="Truhlářství Novák, IČO 12345678"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Email -->
+                  <div class="flex flex-col">
+                    <label for="claim-email" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      E-mail <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                    </label>
+                    <span id="claim-email-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Na tento e-mail pošleme vyjádření k reklamaci.
+                    </span>
+                    <input
+                      type="email"
+                      id="claim-email"
+                      name="email"
+                      required
+                      maxlength="160"
+                      pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
+                      autocomplete="email"
+                      autocorrect="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      enterkeyhint="next"
+                      aria-describedby="claim-email-hint"
+                      data-error="claim-email-error"
+                      placeholder="jmeno@firma.cz"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                    <div id="claim-email-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Zadejte platný e-mail ve tvaru jmeno@firma.cz.</span>
+                    </div>
+                  </div>
+
+                  <!-- Phone -->
+                  <div class="flex flex-col">
+                    <label for="claim-phone" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      Telefon <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                    </label>
+                    <span id="claim-phone-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Pro rychlou domluvu, např. +420 777 123 456.
+                    </span>
+                    <input
+                      type="tel"
+                      id="claim-phone"
+                      name="Telefon"
+                      required
+                      minlength="9"
+                      maxlength="25"
+                      pattern="[0-9+\s()\-\/]{9,25}"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      enterkeyhint="next"
+                      aria-describedby="claim-phone-hint"
+                      data-error="claim-phone-error"
+                      placeholder="+420 777 123 456"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                    <div id="claim-phone-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Zadejte platné telefonní číslo (alespoň 9 znaků).</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 2: Order & Defect Details -->
+            <fieldset class="p-6 sm:p-8 border-0 m-0">
+              <legend class="text-xs font-semibold uppercase tracking-wider text-kumi-yellow mb-5 flex items-center gap-2 w-full">
+                <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <span>2. Údaje o objednávce a závadě</span>
+              </legend>
+
+              <div class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Order / Invoice Number -->
+                  <div class="flex flex-col">
+                    <label for="claim-order-number" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      Číslo objednávky nebo faktury <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                    </label>
+                    <span id="claim-order-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Najdete v potvrzení objednávky nebo na faktuře.
+                    </span>
+                    <input
+                      type="text"
+                      id="claim-order-number"
+                      name="Číslo objednávky / faktury"
+                      required
+                      maxlength="80"
+                      autocorrect="off"
+                      autocapitalize="characters"
+                      spellcheck="false"
+                      enterkeyhint="next"
+                      aria-describedby="claim-order-hint"
+                      data-error="claim-order-error"
+                      placeholder="např. 20260042"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                    <div id="claim-order-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Uveďte prosím číslo objednávky nebo faktury.</span>
+                    </div>
+                  </div>
+
+                  <!-- Product & Quantity -->
+                  <div class="flex flex-col">
+                    <label for="claim-product" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      Reklamovaný produkt a počet ks <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                    </label>
+                    <span id="claim-product-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Např. Podložky pod panty 2 mm – 10 ks.
+                    </span>
+                    <input
+                      type="text"
+                      id="claim-product"
+                      name="Reklamovaný produkt a počet ks"
+                      required
+                      maxlength="200"
+                      enterkeyhint="next"
+                      aria-describedby="claim-product-hint"
+                      data-error="claim-product-error"
+                      placeholder="Název produktu a počet kusů"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                    <div id="claim-product-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Uveďte prosím název reklamovaného produktu a počet kusů.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Reason for Claim (Radio Group: 4 mutually exclusive options) -->
+                <fieldset id="claim-reason-group" class="claim-field-group border-0 p-0 m-0">
+                  <legend class="text-sm font-semibold text-kumi-ivory mb-2.5">
+                    Důvod reklamace <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                  </legend>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="claim-radio-card rounded-xl bg-kumi-brown/70 border px-3.5 py-2.5 flex items-center gap-3">
+                      <input
+                        type="radio"
+                        id="claim-reason-defect"
+                        name="Důvod reklamace"
+                        value="Výrobní vada / poškozený kus"
+                        required
+                        data-error="claim-reason-error"
+                        class="w-4 h-4 shrink-0 cursor-pointer"
+                      />
+                      <label for="claim-reason-defect" class="flex-1 text-sm text-kumi-ivory cursor-pointer py-1">
+                        Výrobní vada / poškozený kus
+                      </label>
+                    </div>
+
+                    <div class="claim-radio-card rounded-xl bg-kumi-brown/70 border px-3.5 py-2.5 flex items-center gap-3">
+                      <input
+                        type="radio"
+                        id="claim-reason-shipping"
+                        name="Důvod reklamace"
+                        value="Poškození při přepravě"
+                        required
+                        data-error="claim-reason-error"
+                        class="w-4 h-4 shrink-0 cursor-pointer"
+                      />
+                      <label for="claim-reason-shipping" class="flex-1 text-sm text-kumi-ivory cursor-pointer py-1">
+                        Poškození při přepravě
+                      </label>
+                    </div>
+
+                    <div class="claim-radio-card rounded-xl bg-kumi-brown/70 border px-3.5 py-2.5 flex items-center gap-3">
+                      <input
+                        type="radio"
+                        id="claim-reason-wrong"
+                        name="Důvod reklamace"
+                        value="Dodáno jiné nebo neúplné zboží"
+                        required
+                        data-error="claim-reason-error"
+                        class="w-4 h-4 shrink-0 cursor-pointer"
+                      />
+                      <label for="claim-reason-wrong" class="flex-1 text-sm text-kumi-ivory cursor-pointer py-1">
+                        Dodáno jiné nebo neúplné zboží
+                      </label>
+                    </div>
+
+                    <div class="claim-radio-card rounded-xl bg-kumi-brown/70 border px-3.5 py-2.5 flex items-center gap-3">
+                      <input
+                        type="radio"
+                        id="claim-reason-other"
+                        name="Důvod reklamace"
+                        value="Jiný důvod"
+                        required
+                        data-error="claim-reason-error"
+                        class="w-4 h-4 shrink-0 cursor-pointer"
+                      />
+                      <label for="claim-reason-other" class="flex-1 text-sm text-kumi-ivory cursor-pointer py-1">
+                        Jiný důvod
+                      </label>
+                    </div>
+                  </div>
+                  <div id="claim-reason-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span>Vyberte prosím důvod reklamace.</span>
+                  </div>
+                </fieldset>
+
+                <!-- Preferred Resolution (Radio Group: 3 mutually exclusive options) -->
+                <fieldset id="claim-resolution-group" class="claim-field-group border-0 p-0 m-0">
+                  <legend class="text-sm font-semibold text-kumi-ivory mb-2.5">
+                    Požadovaný způsob vyřízení <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                  </legend>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="claim-radio-card rounded-xl bg-kumi-brown/70 border px-3.5 py-2.5 flex items-center gap-3">
+                      <input
+                        type="radio"
+                        id="claim-res-replace"
+                        name="Požadovaný způsob vyřízení"
+                        value="Výměna za nový kus"
+                        required
+                        data-error="claim-resolution-error"
+                        class="w-4 h-4 shrink-0 cursor-pointer"
+                      />
+                      <label for="claim-res-replace" class="flex-1 text-sm text-kumi-ivory cursor-pointer py-1">
+                        Výměna za nový kus
+                      </label>
+                    </div>
+
+                    <div class="claim-radio-card rounded-xl bg-kumi-brown/70 border px-3.5 py-2.5 flex items-center gap-3">
+                      <input
+                        type="radio"
+                        id="claim-res-repair"
+                        name="Požadovaný způsob vyřízení"
+                        value="Oprava / doposlání kusů"
+                        required
+                        data-error="claim-resolution-error"
+                        class="w-4 h-4 shrink-0 cursor-pointer"
+                      />
+                      <label for="claim-res-repair" class="flex-1 text-sm text-kumi-ivory cursor-pointer py-1">
+                        Oprava / doposlání kusů
+                      </label>
+                    </div>
+
+                    <div class="claim-radio-card rounded-xl bg-kumi-brown/70 border px-3.5 py-2.5 flex items-center gap-3">
+                      <input
+                        type="radio"
+                        id="claim-res-refund"
+                        name="Požadovaný způsob vyřízení"
+                        value="Dobropis / vrácení peněz"
+                        required
+                        data-error="claim-resolution-error"
+                        class="w-4 h-4 shrink-0 cursor-pointer"
+                      />
+                      <label for="claim-res-refund" class="flex-1 text-sm text-kumi-ivory cursor-pointer py-1">
+                        Dobropis / vrácení peněz
+                      </label>
+                    </div>
+                  </div>
+                  <div id="claim-resolution-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span>Vyberte prosím požadovaný způsob vyřízení reklamace.</span>
+                  </div>
+                </fieldset>
+
+                <!-- Defect Description -->
+                <div class="flex flex-col">
+                  <label for="claim-description" class="text-sm font-semibold text-kumi-ivory mb-1">
+                    Popis závady <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                  </label>
+                  <span id="claim-desc-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                    Popište prosím, jak se závada projevuje a kdy byla zjištěna (minimálně 10 znaků).
+                  </span>
+                  <textarea
+                    id="claim-description"
+                    name="Popis závady"
+                    rows="4"
+                    required
+                    minlength="10"
+                    maxlength="2000"
+                    aria-describedby="claim-desc-hint"
+                    data-error="claim-desc-error"
+                    placeholder="Např. po rozbalení balíku byly 3 podložky prasklé v rohu..."
+                    class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-3 text-kumi-ivory placeholder:text-kumi-ivory/45 leading-relaxed"
+                  ></textarea>
+                  <div id="claim-desc-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span>Popište prosím závadu alespoň v jedné větě (minimálně 10 znaků).</span>
+                  </div>
+                </div>
+
+                <!-- Optional Photo / Document Attachments -->
+                <div class="flex flex-col">
+                  <label for="claim-files" class="text-sm font-semibold text-kumi-ivory mb-1">
+                    Fotodokumentace závady nebo doklad <span class="text-xs font-normal text-kumi-ivory/65">(volitelné)</span>
+                  </label>
+                  <span id="claim-files-hint" class="text-xs text-kumi-ivory/75 mb-2">
+                    Fotky výrazně urychlí posouzení. Max. 5 souborů, celkem do 5 MB (JPG, PNG, WebP, PDF).
+                  </span>
+                  <input
+                    type="file"
+                    id="claim-files"
+                    name="attachment"
+                    accept="image/*,.pdf"
+                    multiple
+                    aria-describedby="claim-files-hint"
+                    data-error="claim-files-error"
+                    class="claim-file-input w-full rounded-xl bg-kumi-brown/75 border px-3 py-2 text-kumi-ivory/90 cursor-pointer"
+                  />
+                  <div id="claim-files-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span id="claim-files-error-text">Zkontrolujte prosím vybrané přílohy (max. 5 souborů, celkem do 5 MB).</span>
+                  </div>
+                  <ul id="claim-file-list" class="hidden mt-3 space-y-2" aria-label="Vybrané přílohy"></ul>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 3: Policy Consent & Submit -->
+            <div class="p-6 sm:p-8 bg-kumi-brown/35 space-y-5">
+
+              <!-- Required Consent with Link to Reklamační řád -->
+              <div class="claim-checkbox-wrap rounded-xl bg-kumi-brown/75 border border-white/20 p-4 transition-colors">
+                <div class="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="claim-policy"
+                    name="Souhlas s reklamačním řádem"
+                    value="Ano"
+                    required
+                    data-error="claim-policy-error"
+                    class="mt-0.5 w-5 h-5 shrink-0 cursor-pointer"
+                  />
+                  <label for="claim-policy" class="text-sm text-kumi-ivory/90 leading-relaxed cursor-pointer">
+                    Seznámil(a) jsem se s
+                    <a
+                      href="reklamacni-rad.pdf"
+                      target="_blank"
+                      rel="noopener"
+                      class="text-kumi-yellow hover:text-kumi-yellowHover font-semibold underline underline-offset-4"
+                    >Reklamačním řádem (PDF)</a>
+                    a souhlasím se zpracováním uvedených údajů za účelem vyřízení reklamace.
+                    <span class="text-kumi-yellow font-bold" aria-hidden="true">*</span>
+                  </label>
+                </div>
+                <div id="claim-policy-error" class="claim-error-msg items-start gap-1.5 pl-8">
+                  <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                  <span>Před odesláním potvrďte seznámení s Reklamačním řádem.</span>
+                </div>
+              </div>
+
+              <!-- Submission Error Alert (Shown only on network/server failure) -->
+              <div id="claim-submit-error" role="alert" class="hidden rounded-xl bg-red-950/75 border border-red-400/60 p-4 text-sm text-red-100 space-y-3">
+                <div class="flex items-start gap-2.5">
+                  <span role="img" aria-label="Chyba" class="shrink-0 text-red-300 font-bold">⚠</span>
+                  <div>
+                    <p class="font-semibold text-red-100" id="claim-submit-error-title">
+                      Odeslání se bohužel nepodařilo.
+                    </p>
+                    <p class="text-xs sm:text-sm text-red-200/90 mt-1 leading-relaxed" id="claim-submit-error-detail">
+                      Zkuste prosím formulář odeslat znovu, nebo nám reklamaci pošlete přímo e-mailem (předvyplníme text za vás).
+                    </p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pl-6">
+                  <a
+                    id="claim-mailto-fallback"
+                    href="mailto:filip@kumidilna.cz?subject=Reklamace%20%7C%20KUMI"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown font-bold text-xs sm:text-sm transition-colors"
+                  >
+                    <span>Odeslat reklamaci e-mailem</span>
+                  </a>
+                  <a
+                    href="tel:+420734395526"
+                    class="text-xs sm:text-sm text-kumi-ivory hover:text-kumi-yellow underline underline-offset-4"
+                  >
+                    +420 734 395 526
+                  </a>
+                </div>
+              </div>
+
+              <!-- Submit Action -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <p class="text-xs text-kumi-ivory/70 leading-relaxed">
+                  Reklamaci odesíláte přímo na <strong class="text-kumi-ivory/90 font-semibold">filip@kumidilna.cz</strong>. Ozveme se zpravidla do 1–2 pracovních dnů.
+                </p>
+                <button
+                  type="submit"
+                  id="claim-submit-btn"
+                  class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[48px] rounded-xl bg-kumi-yellow hover:bg-kumi-yellowHover active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed text-kumi-brown font-bold text-base shadow-lg shadow-black/25 transition-all duration-150 cursor-pointer shrink-0"
+                >
+                  <svg id="claim-submit-icon" class="w-5 h-5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                  <svg id="claim-submit-spinner" class="hidden w-5 h-5 shrink-0 animate-spin" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3.5"></circle>
+                    <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                  </svg>
+                  <span id="claim-submit-label">Odeslat reklamaci</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Confirmation Panel (Shown after successful submission) -->
+        <div id="claim-success" class="hidden rounded-2xl bg-kumi-brownDark/90 border border-white/10 shadow-2xl overflow-hidden divide-y divide-white/10">
+          <div class="p-6 sm:p-8 flex flex-col items-center text-center">
+            <div class="relative mb-5 flex items-center justify-center">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-xl border-2 border-kumi-yellow/35">
+                <img
+                  src="KUMI%20logo_full.png"
+                  alt="KUMI"
+                  class="w-full h-full object-cover select-none block"
+                />
+              </div>
+              <div class="-bottom-2 -right-2 absolute w-9 h-9 rounded-xl bg-kumi-yellow text-kumi-brown shadow-lg border-2 border-kumi-brownDark flex items-center justify-center" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </div>
+            </div>
+
+            <h3 id="claim-success-heading" tabindex="-1" class="text-2xl sm:text-3xl font-bold text-kumi-ivory tracking-tight mb-2.5 focus:outline-none">
+              Reklamace byla odeslána
+            </h3>
+            <p class="text-sm sm:text-base text-kumi-ivory/80 max-w-md leading-relaxed">
+              Děkujeme za nahlášení. Vaši reklamaci jsme přijali a co nejdříve se vám ozveme na zadaný e-mail nebo telefon.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 bg-kumi-brown/40">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-kumi-yellow mb-4">
+              Co bude následovat?
+            </h4>
+            <ol class="space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 shrink-0 rounded-lg bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow font-bold text-xs flex items-center justify-center mt-0.5">1</span>
+                <div>
+                  <div class="font-semibold text-kumi-ivory">Zaevidování reklamace</div>
+                  <p class="text-kumi-ivory/75 text-xs sm:text-sm leading-relaxed">Zkontrolujeme číslo objednávky, popis závady a přiložené fotografie.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 shrink-0 rounded-lg bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow font-bold text-xs flex items-center justify-center mt-0.5">2</span>
+                <div>
+                  <div class="font-semibold text-kumi-ivory">Vyjádření a domluva</div>
+                  <p class="text-kumi-ivory/75 text-xs sm:text-sm leading-relaxed">Ozveme se vám s potvrzením přijetí a navrhneme nejrychlejší vyřízení.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 shrink-0 rounded-lg bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow font-bold text-xs flex items-center justify-center mt-0.5">3</span>
+                <div>
+                  <div class="font-semibold text-kumi-ivory">Rychlé vyřešení</div>
+                  <p class="text-kumi-ivory/75 text-xs sm:text-sm leading-relaxed">Podle domluvy odešleme náhradní kusy nebo vystavíme dobropis dle reklamačního řádu.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="p-6 sm:p-8 flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                id="claim-success-home-btn"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown font-bold text-sm sm:text-base transition-colors cursor-pointer"
+              >
+                <span>Zpět na úvod</span>
+              </button>
+              <button
+                type="button"
+                id="claim-reset-btn"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl border-2 border-kumi-yellow hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown font-bold text-sm sm:text-base transition-colors cursor-pointer"
+              >
+                <span>Odeslat další reklamaci</span>
+              </button>
+            </div>
+            <div class="text-center text-xs text-kumi-ivory/70">
+              Potřebujete doplnit další podklady? Napište na
+              <a href="mailto:filip@kumidilna.cz" class="text-kumi-yellow hover:underline underline-offset-4">filip@kumidilna.cz</a>
+              nebo volejte
+              <a href="tel:+420734395526" class="text-kumi-yellow hover:underline underline-offset-4">+420 734 395 526</a>.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE VIEW SWITCHING, CLAIM FORM & ACCESSIBLE VALIDATION SCRIPT -->
   <!-- ===================================================================== -->
   <script>
-    // View Switching with URL Hash Support (#objednavka / #katalog / #kontakt)
-    function switchView(viewName) {
+    const VIEW_TITLES = {
+      landing: 'KUMI | B2B Montážní pomůcky a příslušenství',
+      order: 'Objednávkový formulář | KUMI',
+      catalog: 'Katalog produktů | KUMI',
+      contact: 'Kontakt a fakturační údaje | KUMI',
+      claim: 'Reklamační formulář | KUMI',
+      claimSubmitted: 'Reklamace odeslána | KUMI',
+    };
+
+    const VIEW_HASHES = {
+      order: '#objednavka',
+      catalog: '#katalog',
+      contact: '#kontakt',
+      claim: '#reklamace',
+    };
+
+    // Toggle between claim form and confirmation panel
+    function setClaimSubmittedState(isSubmitted) {
+      const formCard = document.getElementById('claim-form-card');
+      const successCard = document.getElementById('claim-success');
+      const scrollContainer = document.getElementById('claim-scroll-container');
+      if (!formCard || !successCard) return;
+
+      if (isSubmitted) {
+        formCard.classList.add('hidden');
+        successCard.classList.remove('hidden');
+        document.title = VIEW_TITLES.claimSubmitted;
+        if (scrollContainer) scrollContainer.scrollTop = 0;
+        const successHeading = document.getElementById('claim-success-heading');
+        if (successHeading) successHeading.focus();
+      } else {
+        successCard.classList.add('hidden');
+        formCard.classList.remove('hidden');
+        document.title = VIEW_TITLES.claim;
+        if (scrollContainer) scrollContainer.scrollTop = 0;
+      }
+    }
+
+    // View Switching with URL Hash Support (#objednavka / #katalog / #kontakt / #reklamace)
+    function switchView(viewName, options = {}) {
+      const { skipHistory = false, submitted = false } = options;
       const landing = document.getElementById('view-landing');
       const order = document.getElementById('view-order');
       const catalog = document.getElementById('view-catalog');
       const contact = document.getElementById('view-contact');
+      const claim = document.getElementById('view-claim');
 
       landing.classList.add('hidden');
       order.classList.add('hidden');
       catalog.classList.add('hidden');
       contact.classList.add('hidden');
+      if (claim) claim.classList.add('hidden');
+
+      let targetUrl = window.location.pathname;
 
       if (viewName === 'order') {
         order.classList.remove('hidden');
-        // Reset mobile desktop-notice overlay whenever order view is opened
         const mobileOverlay = document.getElementById('order-mobile-overlay');
         if (mobileOverlay) {
           mobileOverlay.classList.remove('hidden');
         }
-        window.history.replaceState(null, '', '#objednavka');
+        targetUrl = VIEW_HASHES.order;
+        document.title = VIEW_TITLES.order;
         if (typeof Tally !== 'undefined') {
           Tally.loadEmbeds();
         }
       } else if (viewName === 'catalog') {
         catalog.classList.remove('hidden');
-        window.history.replaceState(null, '', '#katalog');
+        targetUrl = VIEW_HASHES.catalog;
+        document.title = VIEW_TITLES.catalog;
       } else if (viewName === 'contact') {
         contact.classList.remove('hidden');
-        window.history.replaceState(null, '', '#kontakt');
+        targetUrl = VIEW_HASHES.contact;
+        document.title = VIEW_TITLES.contact;
+      } else if (viewName === 'claim' && claim) {
+        claim.classList.remove('hidden');
+        setClaimSubmittedState(submitted);
+        targetUrl = submitted ? '#reklamace-odeslano' : VIEW_HASHES.claim;
+        if (!submitted) {
+          const claimHeading = document.getElementById('claim-heading');
+          if (claimHeading) claimHeading.focus({ preventScroll: true });
+        }
       } else {
         landing.classList.remove('hidden');
-        window.history.replaceState(null, '', window.location.pathname);
+        document.title = VIEW_TITLES.landing;
+      }
+
+      if (!skipHistory) {
+        const currentTarget = window.location.hash || window.location.pathname;
+        if (currentTarget !== targetUrl) {
+          window.history.pushState({ view: viewName, submitted }, '', targetUrl);
+        }
+      }
+    }
+
+    // Resolve view from current URL hash
+    function syncViewFromHash() {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#objednavka' || hash === '#order') {
+        switchView('order', { skipHistory: true });
+      } else if (hash === '#katalog' || hash === '#catalog') {
+        switchView('catalog', { skipHistory: true });
+      } else if (hash === '#kontakt' || hash === '#contact') {
+        switchView('contact', { skipHistory: true });
+      } else if (hash === '#reklamace-odeslano') {
+        switchView('claim', { skipHistory: true, submitted: true });
+      } else if (hash === '#reklamace' || hash === '#claim') {
+        switchView('claim', { skipHistory: true });
+      } else {
+        switchView('landing', { skipHistory: true });
       }
     }
 
@@ -660,17 +1602,485 @@
       });
     }
 
-    // Handle initial hash on page load (e.g. #objednavka, #katalog, #kontakt)
-    window.addEventListener('DOMContentLoaded', () => {
-      const hash = window.location.hash.toLowerCase();
-      if (hash === '#objednavka' || hash === '#order') {
-        switchView('order');
-      } else if (hash === '#katalog' || hash === '#catalog') {
-        switchView('catalog');
-      } else if (hash === '#kontakt' || hash === '#contact') {
-        switchView('contact');
+    // Claim form accessible validation, attachment management, and AJAX submission
+    function initClaimForm() {
+      const form = document.getElementById('claim-form');
+      if (!form) return;
+
+      const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+      const dirtyState = new WeakMap();
+      const flagged = new WeakSet();
+      const announced = new WeakSet();
+
+      // Single polite live region for post-interaction validation announcements
+      const announcer = document.createElement('div');
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.classList.add('visually-hidden');
+      document.body.append(announcer);
+      let announceTimer;
+      let announcedField;
+
+      const spokenText = (node) => {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+        copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+      };
+
+      const announceText = (text, sourceEl = null) => {
+        clearTimeout(announceTimer);
+        announcer.textContent = '';
+        announcedField = sourceEl;
+        announceTimer = setTimeout(() => {
+          announcer.textContent = text;
+        }, 500);
+      };
+
+      const announceError = (el) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const errorEl = document.getElementById(errorId);
+        if (!errorEl) return;
+        const labelEl = el.labels?.[0];
+        const prefix = labelEl ? `${spokenText(labelEl)}: ` : '';
+        announceText(prefix + spokenText(errorEl), el);
+      };
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const syncRadioGroup = (radio) => {
+        const group = radio.closest('.claim-field-group');
+        if (!group) return;
+        const radios = Array.from(group.querySelectorAll(`input[type="radio"][name="${CSS.escape(radio.name)}"]`));
+        const anyChecked = radios.some((r) => r.checked);
+        if (anyChecked) {
+          group.classList.remove('is-group-invalid');
+          radios.forEach((r) => {
+            r.classList.remove('user-invalid-fallback');
+            r.setAttribute('aria-invalid', 'false');
+            linkError(r, false);
+            flagged.delete(r);
+            announced.delete(r);
+          });
+        }
+      };
+
+      const isFieldInvalid = (el) => {
+        if (el.classList.contains('user-invalid-fallback')) return true;
+        if (supportsUserInvalid) {
+          try {
+            return el.matches(':user-invalid');
+          } catch {
+            return false;
+          }
+        }
+        return false;
+      };
+
+      const syncAria = (el, announce = false) => {
+        if (!el || !el.matches?.('input, select, textarea') || el.type === 'hidden') return;
+        if (el.type === 'radio') {
+          syncRadioGroup(el);
+        }
+        const invalid = isFieldInvalid(el);
+        if (invalid) {
+          if (announce && !announced.has(el)) {
+            announceError(el);
+            announced.add(el);
+          }
+          el.setAttribute('aria-invalid', 'true');
+          linkError(el, true);
+          flagged.add(el);
+        } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+          flagged.delete(el);
+          announced.delete(el);
+          if (announcedField === el) {
+            clearTimeout(announceTimer);
+            announcer.textContent = '';
+          }
+        }
+      };
+
+      // Initialize every form control at aria-invalid="false"
+      form.querySelectorAll('input, select, textarea').forEach((el) => {
+        if (el.type !== 'hidden') {
+          el.setAttribute('aria-invalid', 'false');
+        }
+      });
+
+      // Clear fallback error styling on input as soon as the value becomes valid
+      form.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el.matches?.('input, textarea') || el.type === 'file') return;
+        const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+        state.hasInteracted = true;
+        dirtyState.set(el, state);
+
+        if (el.classList.contains('user-invalid-fallback') && el.validity.valid) {
+          el.classList.remove('user-invalid-fallback');
+        } else if (!supportsUserInvalid && state.hasBlurred) {
+          el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+        }
+        syncAria(el);
+      });
+
+      // Validate on blur after user interaction
+      form.addEventListener('blur', (e) => {
+        const el = e.target;
+        if (!el.matches?.('input, select, textarea') || el.type === 'file') return;
+        const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+        state.hasBlurred = true;
+        dirtyState.set(el, state);
+
+        if (!supportsUserInvalid && state.hasInteracted) {
+          el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+        }
+        syncAria(el, true);
+      }, true);
+
+      // Update checkboxes & radios on change
+      form.addEventListener('change', (e) => {
+        const el = e.target;
+        if (!el.matches?.('input[type="checkbox"], input[type="radio"]')) return;
+        if (el.type === 'checkbox') {
+          el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+        } else if (el.type === 'radio') {
+          syncRadioGroup(el);
+        }
+        syncAria(el, true);
+      }, true);
+
+      // ----- Attachment Management (max 5 files, max 5 MB total) -----
+      const MAX_FILES = 5;
+      const MAX_TOTAL_BYTES = 5 * 1024 * 1024;
+      const fileInput = document.getElementById('claim-files');
+      const fileListEl = document.getElementById('claim-file-list');
+      const fileErrorTextEl = document.getElementById('claim-files-error-text');
+      let selectedFiles = [];
+
+      const formatFileSize = (bytes) => {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      };
+
+      const setFileError = (message) => {
+        if (!fileInput || !fileErrorTextEl) return;
+        if (message) {
+          fileErrorTextEl.textContent = message;
+          fileInput.classList.add('user-invalid-fallback');
+          fileInput.setAttribute('aria-invalid', 'true');
+          linkError(fileInput, true);
+          announceText(`Chyba příloh: ${message}`, fileInput);
+        } else {
+          fileInput.classList.remove('user-invalid-fallback');
+          fileInput.setAttribute('aria-invalid', 'false');
+          linkError(fileInput, false);
+        }
+      };
+
+      const syncNativeFileInput = () => {
+        if (!fileInput || typeof DataTransfer === 'undefined') return;
+        const dt = new DataTransfer();
+        selectedFiles.forEach((f) => dt.items.add(f));
+        fileInput.files = dt.files;
+      };
+
+      const renderFileList = () => {
+        if (!fileListEl) return;
+        fileListEl.textContent = '';
+        if (selectedFiles.length === 0) {
+          fileListEl.classList.add('hidden');
+          return;
+        }
+        fileListEl.classList.remove('hidden');
+
+        selectedFiles.forEach((file, index) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-3 rounded-xl bg-kumi-brown/80 border border-white/15 px-3.5 py-2 text-xs sm:text-sm';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0 flex items-center gap-2';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'truncate font-medium text-kumi-ivory';
+          nameSpan.textContent = file.name;
+
+          const sizeSpan = document.createElement('span');
+          sizeSpan.className = 'shrink-0 text-kumi-ivory/65';
+          sizeSpan.textContent = `(${formatFileSize(file.size)})`;
+
+          info.append(nameSpan, sizeSpan);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'shrink-0 px-2.5 py-1 min-h-[32px] rounded-lg bg-white/10 hover:bg-red-500/25 text-kumi-ivory/85 hover:text-red-200 text-xs font-medium transition-colors cursor-pointer';
+          removeBtn.textContent = 'Odebrat';
+          removeBtn.setAttribute('aria-label', `Odebrat soubor ${file.name}`);
+          removeBtn.addEventListener('click', () => {
+            selectedFiles.splice(index, 1);
+            syncNativeFileInput();
+            setFileError('');
+            renderFileList();
+          });
+
+          li.append(info, removeBtn);
+          fileListEl.append(li);
+        });
+      };
+
+      if (fileInput) {
+        fileInput.addEventListener('change', () => {
+          const incoming = Array.from(fileInput.files || []);
+          if (incoming.length === 0) return;
+
+          const merged = [...selectedFiles];
+          for (const file of incoming) {
+            const duplicate = merged.some(
+              (f) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
+            );
+            if (!duplicate) merged.push(file);
+          }
+
+          if (merged.length > MAX_FILES) {
+            setFileError(`Lze přiložit nejvýše ${MAX_FILES} souborů.`);
+            syncNativeFileInput();
+            return;
+          }
+
+          const totalBytes = merged.reduce((sum, f) => sum + f.size, 0);
+          if (totalBytes > MAX_TOTAL_BYTES) {
+            setFileError(`Celková velikost příloh (${formatFileSize(totalBytes)}) překračuje limit 5 MB.`);
+            syncNativeFileInput();
+            return;
+          }
+
+          selectedFiles = merged;
+          syncNativeFileInput();
+          setFileError('');
+          renderFileList();
+        });
       }
+
+      // ----- Mailto Fallback Builder -----
+      const buildMailtoHref = () => {
+        const name = document.getElementById('claim-name')?.value.trim() || '';
+        const company = document.getElementById('claim-company')?.value.trim() || '';
+        const email = document.getElementById('claim-email')?.value.trim() || '';
+        const phone = document.getElementById('claim-phone')?.value.trim() || '';
+        const orderNo = document.getElementById('claim-order-number')?.value.trim() || '';
+        const product = document.getElementById('claim-product')?.value.trim() || '';
+        const reason = form.querySelector('input[name="Důvod reklamace"]:checked')?.value || '';
+        const resolution = form.querySelector('input[name="Požadovaný způsob vyřízení"]:checked')?.value || '';
+        const description = document.getElementById('claim-description')?.value.trim() || '';
+
+        const subject = `Reklamace objednávky ${orderNo || '(bez čísla)'} | KUMI`;
+        const lines = [
+          'Dobrý den,',
+          '',
+          'zasílám reklamaci zboží:',
+          `Jméno a příjmení: ${name}`,
+          company ? `Firma / IČO: ${company}` : null,
+          `E-mail: ${email}`,
+          `Telefon: ${phone}`,
+          `Číslo objednávky / faktury: ${orderNo}`,
+          `Reklamovaný produkt a počet ks: ${product}`,
+          `Důvod reklamace: ${reason}`,
+          `Požadovaný způsob vyřízení: ${resolution}`,
+          '',
+          'Popis závady:',
+          description,
+          '',
+          selectedFiles.length ? '(Poznámka: prosím přiložte fotografie závady přímo k tomuto e-mailu.)' : null,
+        ].filter((line) => line !== null);
+
+        return `mailto:filip@kumidilna.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      };
+
+      // ----- Form Submission (AJAX multipart/form-data to FormSubmit.co) -----
+      const submitBtn = document.getElementById('claim-submit-btn');
+      const submitIcon = document.getElementById('claim-submit-icon');
+      const submitSpinner = document.getElementById('claim-submit-spinner');
+      const submitLabel = document.getElementById('claim-submit-label');
+      const submitErrorBox = document.getElementById('claim-submit-error');
+      const mailtoFallbackLink = document.getElementById('claim-mailto-fallback');
+
+      const setSubmitting = (isSubmitting) => {
+        if (!submitBtn) return;
+        submitBtn.disabled = isSubmitting;
+        if (submitIcon) submitIcon.classList.toggle('hidden', isSubmitting);
+        if (submitSpinner) submitSpinner.classList.toggle('hidden', !isSubmitting);
+        if (submitLabel) submitLabel.textContent = isSubmitting ? 'Odesílám reklamaci…' : 'Odeslat reklamaci';
+      };
+
+      const resetClaimFormState = () => {
+        form.reset();
+        selectedFiles = [];
+        syncNativeFileInput();
+        renderFileList();
+        setFileError('');
+        if (submitErrorBox) submitErrorBox.classList.add('hidden');
+
+        form.querySelectorAll('.claim-field-group').forEach((g) => g.classList.remove('is-group-invalid'));
+        form.querySelectorAll('input, select, textarea').forEach((el) => {
+          el.classList.remove('user-invalid-fallback');
+          dirtyState.delete(el);
+          flagged.delete(el);
+          announced.delete(el);
+          if (el.type !== 'hidden') {
+            el.setAttribute('aria-invalid', 'false');
+            linkError(el, false);
+          }
+        });
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submitErrorBox) submitErrorBox.classList.add('hidden');
+
+        // Trim whitespace-only values in required text inputs/textareas before validation
+        form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach((el) => {
+          if (el.required && el.value.trim() === '') {
+            el.value = '';
+          }
+        });
+
+        // Validate every control and highlight all errors on failed submit
+        const invalidControls = [];
+        const checkedRadioGroups = new Set();
+
+        for (const el of Array.from(form.elements)) {
+          if (!el.matches?.('input, select, textarea') || el.type === 'hidden' || el.name === '_honey') continue;
+          if (el.type === 'file') continue;
+
+          if (el.type === 'radio') {
+            if (checkedRadioGroups.has(el.name)) continue;
+            checkedRadioGroups.add(el.name);
+            const group = el.closest('.claim-field-group');
+            const radios = Array.from(form.querySelectorAll(`input[type="radio"][name="${CSS.escape(el.name)}"]`));
+            const anyChecked = radios.some((r) => r.checked);
+            if (!anyChecked && el.required) {
+              if (group) group.classList.add('is-group-invalid');
+              radios.forEach((r) => {
+                r.classList.add('user-invalid-fallback');
+                announced.add(r);
+                syncAria(r, false);
+              });
+              invalidControls.push(radios[0]);
+            }
+            continue;
+          }
+
+          if (!el.validity.valid) {
+            el.classList.add('user-invalid-fallback');
+            announced.add(el);
+            syncAria(el, false);
+            invalidControls.push(el);
+          }
+        }
+
+        const totalBytes = selectedFiles.reduce((sum, f) => sum + f.size, 0);
+        if (selectedFiles.length > MAX_FILES || totalBytes > MAX_TOTAL_BYTES) {
+          setFileError('Zkontrolujte prosím počet a celkovou velikost příloh (max. 5 souborů, do 5 MB).');
+          if (fileInput) invalidControls.push(fileInput);
+        }
+
+        if (invalidControls.length > 0) {
+          const firstInvalid = invalidControls[0];
+          firstInvalid.focus();
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        // Prepare multipart FormData (unique file keys so multiple attachments are never overwritten)
+        const formData = new FormData(form);
+        const orderNo = document.getElementById('claim-order-number')?.value.trim() || '';
+        formData.set('_subject', orderNo ? `Nová reklamace (${orderNo}) | KUMI` : 'Nová reklamace | KUMI');
+        formData.delete('attachment');
+        selectedFiles.forEach((file, idx) => {
+          const fieldName = idx === 0 ? 'attachment' : `attachment_${idx + 1}`;
+          formData.append(fieldName, file, file.name);
+        });
+
+        // Update mailto fallback right before sending in case of network error
+        if (mailtoFallbackLink) {
+          mailtoFallbackLink.href = buildMailtoHref();
+        }
+
+        setSubmitting(true);
+
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/filip@kumidilna.cz', {
+            method: 'POST',
+            body: formData,
+            headers: {
+              Accept: 'application/json',
+            },
+          });
+
+          let result = {};
+          try {
+            result = await response.json();
+          } catch {
+            result = {};
+          }
+
+          const isSuccess = response.ok && result.success !== false && result.success !== 'false';
+          if (isSuccess) {
+            resetClaimFormState();
+            setClaimSubmittedState(true);
+            window.history.replaceState({ view: 'claim', submitted: true }, '', '#reklamace-odeslano');
+          } else {
+            throw new Error(result.message || 'Server odmítl požadavek.');
+          }
+        } catch (err) {
+          console.error('Claim form submission failed:', err);
+          if (submitErrorBox) {
+            submitErrorBox.classList.remove('hidden');
+            submitErrorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        } finally {
+          setSubmitting(false);
+        }
+      });
+
+      // Confirmation view actions
+      const homeBtn = document.getElementById('claim-success-home-btn');
+      if (homeBtn) {
+        homeBtn.addEventListener('click', () => switchView('landing'));
+      }
+
+      const resetBtn = document.getElementById('claim-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          resetClaimFormState();
+          setClaimSubmittedState(false);
+          window.history.replaceState({ view: 'claim', submitted: false }, '', VIEW_HASHES.claim);
+          const firstField = document.getElementById('claim-name');
+          if (firstField) firstField.focus();
+        });
+      }
+    }
+
+    // Handle initial hash & browser history navigation
+    window.addEventListener('DOMContentLoaded', () => {
+      initClaimForm();
+      syncViewFromHash();
     });
+
+    window.addEventListener('hashchange', syncViewFromHash);
+    window.addEventListener('popstate', syncViewFromHash);
   </script>
 </body>
 </html>
