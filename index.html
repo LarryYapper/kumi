@@ -106,7 +106,8 @@
     }
 
     /* Modern form theming & accessible validation states */
-    #view-claim {
+    #view-claim,
+    #view-withdrawal {
       color-scheme: dark;
       accent-color: #FFB300;
     }
@@ -126,6 +127,11 @@
       min-block-size: 4.5lh;
       max-block-size: 14lh;
       resize: vertical;
+    }
+
+    textarea.claim-input-compact {
+      min-block-size: 2.75lh;
+      max-block-size: 8lh;
     }
 
     .claim-file-input {
@@ -162,7 +168,7 @@
     }
 
     /* High-contrast keyboard focus indicators */
-    #view-claim :where(a:any-link, button, input, textarea, select):focus-visible {
+    :is(#view-claim, #view-withdrawal) :where(a:any-link, button, input, textarea, select):focus-visible {
       outline: 3px solid #FFB300;
       outline-offset: 2px;
     }
@@ -304,15 +310,32 @@
     </section>
 
     <!-- Footer Note -->
-    <footer class="w-full max-w-2xl pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-kumi-ivory/65 text-center">
+    <footer class="w-full max-w-2xl pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-kumi-ivory/65 text-center">
       <span>B2B odběr na fakturu • Rychlá výroba na zakázku</span>
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+        <a
+          href="vseobecne-obchodni-podminky.pdf"
+          target="_blank"
+          rel="noopener"
+          class="text-kumi-ivory/80 hover:text-kumi-yellow underline underline-offset-4 transition-colors"
+        >
+          Obchodní podmínky
+        </a>
+        <span class="text-white/25" aria-hidden="true">•</span>
         <button
           type="button"
           onclick="switchView('claim')"
           class="text-kumi-ivory/80 hover:text-kumi-yellow underline underline-offset-4 transition-colors cursor-pointer"
         >
           Reklamace
+        </button>
+        <span class="text-white/25" aria-hidden="true">•</span>
+        <button
+          type="button"
+          onclick="switchView('withdrawal')"
+          class="text-kumi-ivory/80 hover:text-kumi-yellow underline underline-offset-4 transition-colors cursor-pointer"
+        >
+          Odstoupení od smlouvy
         </button>
         <span class="text-white/25" aria-hidden="true">•</span>
         <button
@@ -368,6 +391,15 @@
 
       <!-- Quick Switchers -->
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <a
+          href="vseobecne-obchodni-podminky.pdf"
+          target="_blank"
+          rel="noopener"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-kumi-ivory/80 hover:text-kumi-yellow hover:bg-white/10 text-xs sm:text-sm font-medium transition-colors"
+          title="Všeobecné obchodní podmínky (PDF)"
+        >
+          <span>VOP</span>
+        </a>
         <button 
           type="button"
           onclick="switchView('contact')"
@@ -693,7 +725,8 @@
               <!-- Name -->
               <div>
                 <dt class="text-xs text-kumi-ivory/60 mb-1">Podnikatel / Dodavatel</dt>
-                <dd class="text-base font-bold text-kumi-ivory">Filip Kubík</dd>
+                <dd class="text-base font-bold text-kumi-ivory">Bc. Filip Kubík</dd>
+                <dd class="text-xs text-kumi-ivory/65 mt-1 leading-snug">Zapsán v živnostenském rejstříku (Městský úřad Vlašim) • Neplátce DPH</dd>
               </div>
 
               <!-- IČO -->
@@ -723,8 +756,8 @@
             </dl>
           </div>
 
-          <!-- Claims / Complaints Strip -->
-          <div class="p-6 sm:p-8 bg-kumi-brown/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <!-- Claims, Withdrawal & Legal Documents Strip -->
+          <div class="p-6 sm:p-8 bg-kumi-brown/35 space-y-4">
             <div>
               <h3 class="text-xs font-semibold uppercase tracking-wider text-kumi-yellow mb-1.5 flex items-center gap-2">
                 <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -732,28 +765,65 @@
                   <path d="M12 8v4"/>
                   <path d="M12 16h.01"/>
                 </svg>
-                <span>Reklamace zboží</span>
+                <span>Reklamace, odstoupení a dokumenty</span>
               </h3>
               <p class="text-xs sm:text-sm text-kumi-ivory/80 leading-relaxed">
-                Řešíte poškozený kus nebo nesrovnalost v dodávce? Využijte náš online formulář.
+                Řešíte poškozený kus, vrácení zboží do 14 dnů nebo hledáte obchodní podmínky? Využijte online formuláře a dokumenty níže.
               </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onclick="switchView('claim')"
-                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-kumi-yellow/15 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown border border-kumi-yellow/50 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-lg bg-kumi-yellow/15 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown border border-kumi-yellow/50 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
               >
                 <span>Reklamační formulář</span>
               </button>
+              <button
+                type="button"
+                onclick="switchView('withdrawal')"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-lg bg-kumi-yellow/15 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown border border-kumi-yellow/50 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              >
+                <span>Odstoupení od smlouvy</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm">
+              <a
+                href="vseobecne-obchodni-podminky.pdf"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1.5 font-medium text-kumi-ivory/85 hover:text-kumi-yellow underline underline-offset-4 transition-colors"
+              >
+                <span>Všeobecné obchodní podmínky (PDF)</span>
+                <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
               <a
                 href="reklamacni-rad.pdf"
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-kumi-ivory/80 hover:text-kumi-yellow underline underline-offset-4 transition-colors"
+                class="inline-flex items-center gap-1.5 font-medium text-kumi-ivory/85 hover:text-kumi-yellow underline underline-offset-4 transition-colors"
               >
                 <span>Reklamační řád (PDF)</span>
+                <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
               </a>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-kumi-ivory/75">
+              <span>
+                Reklamace:
+                <a href="mailto:reklamace@kumidilna.cz" class="text-kumi-ivory hover:text-kumi-yellow font-medium underline underline-offset-4 transition-colors">reklamace@kumidilna.cz</a>
+              </span>
+              <span>
+                Podpora &amp; odstoupení:
+                <a href="mailto:podpora@kumidilna.cz" class="text-kumi-ivory hover:text-kumi-yellow font-medium underline underline-offset-4 transition-colors">podpora@kumidilna.cz</a>
+              </span>
             </div>
           </div>
 
@@ -870,43 +940,62 @@
         </div>
 
         <!-- Complaint Policy (Reklamační řád) Reference Banner -->
-        <div class="mb-6 rounded-2xl bg-kumi-brownDark/85 border border-kumi-yellow/30 p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 shrink-0 rounded-xl bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow flex items-center justify-center mt-0.5">
-              <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
+        <div class="mb-6 rounded-2xl bg-kumi-brownDark/85 border border-kumi-yellow/30 p-4 sm:p-5 shadow-lg space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow flex items-center justify-center mt-0.5">
+                <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-kumi-ivory">Reklamační řád a obchodní podmínky</h3>
+                <p class="text-xs sm:text-sm text-kumi-ivory/75 leading-relaxed mt-0.5">
+                  Podrobné podmínky reklamace, postupy a lhůty najdete v reklamačním řádu a ve všeobecných obchodních podmínkách.
+                </p>
+              </div>
+            </div>
+            <a
+              href="reklamacni-rad.pdf"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-kumi-yellow/70 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown text-xs sm:text-sm font-semibold transition-colors shrink-0"
+            >
+              <span>Zobrazit reklamační řád (PDF)</span>
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
               </svg>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-kumi-ivory">Reklamační řád</h3>
-              <p class="text-xs sm:text-sm text-kumi-ivory/75 leading-relaxed mt-0.5">
-                Podrobné podmínky reklamace, postupy a lhůty najdete v našem reklamačním řádu.
-              </p>
-            </div>
+            </a>
           </div>
-          <a
-            href="reklamacni-rad.pdf"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-kumi-yellow/70 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown text-xs sm:text-sm font-semibold transition-colors shrink-0"
-          >
-            <span>Zobrazit reklamační řád (PDF)</span>
-            <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
-          </a>
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-kumi-ivory/75">
+            <a
+              href="vseobecne-obchodni-podminky.pdf"
+              target="_blank"
+              rel="noopener"
+              class="text-kumi-ivory/85 hover:text-kumi-yellow underline underline-offset-4 transition-colors"
+            >
+              Všeobecné obchodní podmínky (PDF)
+            </a>
+            <button
+              type="button"
+              onclick="switchView('withdrawal')"
+              class="text-kumi-yellow hover:text-kumi-yellowHover underline underline-offset-4 font-medium transition-colors cursor-pointer"
+            >
+              Chcete zboží vrátit do 14 dnů? Odstoupení od smlouvy →
+            </button>
+          </div>
         </div>
 
         <!-- Claim Form Card -->
         <div id="claim-form-card" class="rounded-2xl bg-kumi-brownDark/90 border border-white/10 shadow-2xl overflow-hidden">
           <form
             id="claim-form"
-            action="https://formsubmit.co/filip@kumidilna.cz"
+            action="https://formsubmit.co/reklamace@kumidilna.cz"
             method="POST"
             enctype="multipart/form-data"
             aria-labelledby="claim-heading"
@@ -1347,7 +1436,7 @@
                 <div class="flex flex-wrap items-center gap-3 pl-6">
                   <a
                     id="claim-mailto-fallback"
-                    href="mailto:filip@kumidilna.cz?subject=Reklamace%20%7C%20KUMI"
+                    href="mailto:reklamace@kumidilna.cz?subject=Reklamace%20%7C%20KUMI"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown font-bold text-xs sm:text-sm transition-colors"
                   >
                     <span>Odeslat reklamaci e-mailem</span>
@@ -1364,7 +1453,7 @@
               <!-- Submit Action -->
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
                 <p class="text-xs text-kumi-ivory/70 leading-relaxed">
-                  Reklamaci odesíláte přímo na <strong class="text-kumi-ivory/90 font-semibold">filip@kumidilna.cz</strong>. Ozveme se zpravidla do 1–2 pracovních dnů.
+                  Reklamaci odesíláte přímo na <strong class="text-kumi-ivory/90 font-semibold">reklamace@kumidilna.cz</strong>. Ozveme se zpravidla do 1–2 pracovních dnů.
                 </p>
                 <button
                   type="submit"
@@ -1460,7 +1549,7 @@
             </div>
             <div class="text-center text-xs text-kumi-ivory/70">
               Potřebujete doplnit další podklady? Napište na
-              <a href="mailto:filip@kumidilna.cz" class="text-kumi-yellow hover:underline underline-offset-4">filip@kumidilna.cz</a>
+              <a href="mailto:reklamace@kumidilna.cz" class="text-kumi-yellow hover:underline underline-offset-4">reklamace@kumidilna.cz</a>
               nebo volejte
               <a href="tel:+420734395526" class="text-kumi-yellow hover:underline underline-offset-4">+420 734 395 526</a>.
             </div>
@@ -1473,7 +1562,723 @@
 
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE VIEW SWITCHING, CLAIM FORM & ACCESSIBLE VALIDATION SCRIPT -->
+  <!-- VIEW 6: CONTRACT WITHDRAWAL FORM (#odstoupeni)                        -->
+  <!-- ===================================================================== -->
+  <section id="view-withdrawal" class="hidden fixed inset-0 z-40 flex flex-col bg-kumi-brown bg-workshop-grid text-kumi-ivory">
+
+    <!-- Sticky Top Navigation Bar -->
+    <nav aria-label="Navigace odstoupení od smlouvy" class="h-14 shrink-0 bg-kumi-brownDark text-kumi-ivory border-b border-kumi-yellow/25 px-3 sm:px-6 flex items-center justify-between shadow-md">
+      <button
+        type="button"
+        onclick="switchView('landing')"
+        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-kumi-ivory hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-kumi-yellow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+        </svg>
+        <span>Zpět na úvod</span>
+      </button>
+
+      <!-- Center Title with Clickable Rectangular Cropped Logo -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="switchView('landing')"
+          title="Zpět na úvod"
+          aria-label="Zpět na úvod"
+          class="w-20 h-8 sm:w-24 sm:h-9 rounded-md overflow-hidden shadow-sm shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.98] transition-all"
+        >
+          <img
+            src="KUMI%20logo_full.png"
+            alt="KUMI"
+            class="w-full h-full object-cover object-center select-none block"
+          />
+        </button>
+        <span class="hidden sm:inline text-kumi-ivory/40" aria-hidden="true">|</span>
+        <span class="hidden sm:inline text-xs sm:text-sm text-kumi-yellow font-medium">Odstoupení od smlouvy</span>
+      </div>
+
+      <!-- Quick Switchers -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          onclick="switchView('contact')"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-kumi-ivory/80 hover:text-kumi-yellow hover:bg-white/10 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+          title="Kontakt"
+        >
+          <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span class="hidden md:inline">Kontakt</span>
+        </button>
+        <button
+          type="button"
+          onclick="switchView('order')"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="m9 14 2 2 4-4"/>
+          </svg>
+          <span>Objednat</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Scrollable Withdrawal Content Area -->
+    <div id="withdrawal-scroll-container" class="flex-1 w-full overflow-y-auto px-4 pt-8 pb-14 sm:px-6 sm:pt-12 sm:pb-16 flex flex-col items-center">
+      <div class="w-full max-w-2xl">
+
+        <!-- Section Header -->
+        <div class="text-center mb-6 sm:mb-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-kumi-brownDark/80 border border-kumi-yellow/25 text-xs font-medium tracking-wider uppercase text-kumi-yellow mb-3">
+            Vrácení zboží do 14 dnů
+          </div>
+          <h2 id="withdrawal-heading" tabindex="-1" class="text-2xl sm:text-3xl font-bold text-kumi-ivory tracking-tight focus:outline-none">
+            Oznámení o odstoupení od kupní smlouvy
+          </h2>
+          <p class="text-sm sm:text-base text-kumi-ivory/80 mt-2 max-w-xl mx-auto leading-relaxed">
+            Spotřebitelé mohou uplatnit zákonné právo na odstoupení od kupní smlouvy uzavřené na dálku do 14 dnů od převzetí zboží dle § 1829 občanského zákoníku.
+          </p>
+        </div>
+
+        <!-- Addressee & VOP Reference Banner -->
+        <div class="mb-6 rounded-2xl bg-kumi-brownDark/85 border border-kumi-yellow/30 p-4 sm:p-5 shadow-lg space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow flex items-center justify-center mt-0.5">
+                <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-kumi-ivory">Adresát &amp; adresa pro vrácení zboží</h3>
+                <p class="text-xs sm:text-sm text-kumi-ivory/85 leading-relaxed mt-0.5">
+                  <strong class="font-semibold text-kumi-ivory">Bc. Filip Kubík (KUMI)</strong> • IČO: 23576138 • Kuňovice 22, 257 65 Kuňovice, Česká republika • <a href="mailto:podpora@kumidilna.cz" class="text-kumi-yellow hover:underline underline-offset-4">podpora@kumidilna.cz</a>
+                </p>
+              </div>
+            </div>
+            <a
+              href="vseobecne-obchodni-podminky.pdf"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-kumi-yellow/70 hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown text-xs sm:text-sm font-semibold transition-colors shrink-0"
+            >
+              <span>Obchodní podmínky (PDF)</span>
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+          <p class="text-xs text-kumi-ivory/75 leading-relaxed pt-3 border-t border-white/10">
+            Podrobnosti najdete v čl. 5 Všeobecných obchodních podmínek. Právo na odstoupení do 14 dnů se nevztahuje na B2B nákupy podnikatelů (čl. 1.2 VOP) ani na zboží vyrobené na zakázku či upravené podle individuálních požadavků kupujícího (§ 1837 občanského zákoníku, čl. 5.1.1 VOP).
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-kumi-ivory/75">
+            <a
+              href="reklamacni-rad.pdf"
+              target="_blank"
+              rel="noopener"
+              class="text-kumi-ivory/85 hover:text-kumi-yellow underline underline-offset-4 transition-colors"
+            >
+              Reklamační řád (PDF)
+            </a>
+            <button
+              type="button"
+              onclick="switchView('claim')"
+              class="text-kumi-yellow hover:text-kumi-yellowHover underline underline-offset-4 font-medium transition-colors cursor-pointer"
+            >
+              Řešíte vadu produktu? Reklamační formulář →
+            </button>
+          </div>
+        </div>
+
+        <!-- Withdrawal Form Card -->
+        <div id="withdrawal-form-card" class="rounded-2xl bg-kumi-brownDark/90 border border-white/10 shadow-2xl overflow-hidden">
+          <form
+            id="withdrawal-form"
+            action="https://formsubmit.co/podpora@kumidilna.cz"
+            method="POST"
+            enctype="multipart/form-data"
+            aria-labelledby="withdrawal-heading"
+            novalidate
+            class="divide-y divide-white/10"
+          >
+            <!-- FormSubmit Configuration Fields -->
+            <input type="hidden" name="_subject" value="Odstoupení od kupní smlouvy | KUMI" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value="https://kumidilna.cz/#odstoupeni-odeslano" />
+            <input type="hidden" name="Typ podání" value="Oznámení o odstoupení od kupní smlouvy (§ 1829 OZ)" />
+
+            <!-- Honeypot Anti-Spam Field -->
+            <div class="claim-honeypot" aria-hidden="true">
+              <label for="withdrawal-honey">Nevyplňujte toto pole</label>
+              <input type="text" id="withdrawal-honey" name="_honey" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- SECTION 1: Consumer Details -->
+            <fieldset class="p-6 sm:p-8 border-0 m-0">
+              <legend class="text-xs font-semibold uppercase tracking-wider text-kumi-yellow mb-5 flex items-center gap-2 w-full">
+                <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>1. Údaje spotřebitele (odesílatel)</span>
+              </legend>
+
+              <p class="text-xs text-kumi-ivory/70 mb-5">
+                Pole označená <span class="text-kumi-yellow font-bold" aria-hidden="true">*</span> jsou povinná.
+              </p>
+
+              <div class="space-y-5">
+                <!-- Full Name -->
+                <div class="flex flex-col">
+                  <label for="withdrawal-name" class="text-sm font-semibold text-kumi-ivory mb-1.5">
+                    Jméno a příjmení <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="withdrawal-name"
+                    name="Jméno a příjmení"
+                    required
+                    maxlength="120"
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    data-error="withdrawal-name-error"
+                    placeholder="Jan Novák"
+                    class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                  />
+                  <div id="withdrawal-name-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span>Zadejte prosím své jméno a příjmení.</span>
+                  </div>
+                </div>
+
+                <!-- Street Address (textarea per modern autofill guidance) -->
+                <div class="flex flex-col">
+                  <label for="withdrawal-address" class="text-sm font-semibold text-kumi-ivory mb-1">
+                    Bydliště (adresa) <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                  </label>
+                  <span id="withdrawal-address-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                    Uveďte ulici a číslo popisné, obec a PSČ.
+                  </span>
+                  <textarea
+                    id="withdrawal-address"
+                    name="Bydliště"
+                    rows="2"
+                    required
+                    minlength="5"
+                    maxlength="300"
+                    autocomplete="street-address"
+                    aria-describedby="withdrawal-address-hint"
+                    data-error="withdrawal-address-error"
+                    placeholder="Dlouhá 123, 110 00 Praha 1"
+                    class="claim-input claim-input-compact w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45 leading-relaxed"
+                  ></textarea>
+                  <div id="withdrawal-address-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span>Zadejte prosím adresu svého bydliště (ulice, obec, PSČ).</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Email -->
+                  <div class="flex flex-col">
+                    <label for="withdrawal-email" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      E-mail <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                    </label>
+                    <span id="withdrawal-email-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Na tento e-mail bezodkladně potvrdíme přijetí odstoupení (§ 1830 odst. 2 OZ).
+                    </span>
+                    <input
+                      type="email"
+                      id="withdrawal-email"
+                      name="email"
+                      required
+                      maxlength="160"
+                      pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
+                      autocomplete="email"
+                      autocorrect="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      enterkeyhint="next"
+                      aria-describedby="withdrawal-email-hint"
+                      data-error="withdrawal-email-error"
+                      placeholder="jmeno@email.cz"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                    <div id="withdrawal-email-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Zadejte platný e-mail ve tvaru jmeno@email.cz.</span>
+                    </div>
+                  </div>
+
+                  <!-- Phone (Optional per PDF template) -->
+                  <div class="flex flex-col">
+                    <label for="withdrawal-phone" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      Telefon <span class="text-xs font-normal text-kumi-ivory/65">(volitelné)</span>
+                    </label>
+                    <span id="withdrawal-phone-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Nepovinné – pro rychlejší domluvu, např. +420 777 123 456.
+                    </span>
+                    <input
+                      type="tel"
+                      id="withdrawal-phone"
+                      name="Telefon"
+                      minlength="9"
+                      maxlength="25"
+                      pattern="[0-9+\s()\-\/]{9,25}"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      enterkeyhint="next"
+                      aria-describedby="withdrawal-phone-hint"
+                      data-error="withdrawal-phone-error"
+                      placeholder="+420 777 123 456"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                    <div id="withdrawal-phone-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Zadejte platné telefonní číslo (alespoň 9 znaků), nebo pole nechte prázdné.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 2: Order & Returned Goods Details -->
+            <fieldset class="p-6 sm:p-8 border-0 m-0">
+              <legend class="text-xs font-semibold uppercase tracking-wider text-kumi-yellow mb-5 flex items-center gap-2 w-full">
+                <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <span>2. Údaje o objednávce a vraceném zboží</span>
+              </legend>
+
+              <div class="space-y-5">
+                <!-- Order Number -->
+                <div class="flex flex-col">
+                  <label for="withdrawal-order-number" class="text-sm font-semibold text-kumi-ivory mb-1">
+                    Číslo objednávky <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                  </label>
+                  <span id="withdrawal-order-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                    Najdete v potvrzení objednávky nebo na faktuře.
+                  </span>
+                  <input
+                    type="text"
+                    id="withdrawal-order-number"
+                    name="Číslo objednávky"
+                    required
+                    maxlength="80"
+                    autocorrect="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    aria-describedby="withdrawal-order-hint"
+                    data-error="withdrawal-order-error"
+                    placeholder="např. 20260042"
+                    class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                  />
+                  <div id="withdrawal-order-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span>Uveďte prosím číslo objednávky.</span>
+                  </div>
+                </div>
+
+                <!-- Order Date & Received Date -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div class="flex flex-col">
+                    <label for="withdrawal-order-date" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      Datum objednání zboží <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                    </label>
+                    <span id="withdrawal-order-date-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Den odeslání objednávky na kumidilna.cz.
+                    </span>
+                    <input
+                      type="date"
+                      id="withdrawal-order-date"
+                      name="Datum objednání"
+                      required
+                      aria-describedby="withdrawal-order-date-hint"
+                      data-error="withdrawal-order-date-error"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory"
+                    />
+                    <div id="withdrawal-order-date-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Vyberte prosím datum objednání zboží.</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col">
+                    <label for="withdrawal-received-date" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      Datum převzetí zboží <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                    </label>
+                    <span id="withdrawal-received-date-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Den, kdy jste zásilku převzal(a).
+                    </span>
+                    <input
+                      type="date"
+                      id="withdrawal-received-date"
+                      name="Datum převzetí zboží"
+                      required
+                      aria-describedby="withdrawal-received-date-hint"
+                      data-error="withdrawal-received-date-error"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory"
+                    />
+                    <div id="withdrawal-received-date-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span id="withdrawal-received-date-error-text">Vyberte prosím datum převzetí zboží.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Returned Goods Specification -->
+                <div class="flex flex-col">
+                  <label for="withdrawal-goods" class="text-sm font-semibold text-kumi-ivory mb-1">
+                    Specifikace vraceného zboží <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                  </label>
+                  <span id="withdrawal-goods-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                    Uveďte názvy položek a počet kusů, kterých se odstoupení týká.
+                  </span>
+                  <textarea
+                    id="withdrawal-goods"
+                    name="Vracené zboží"
+                    rows="3"
+                    required
+                    minlength="3"
+                    maxlength="1000"
+                    aria-describedby="withdrawal-goods-hint"
+                    data-error="withdrawal-goods-error"
+                    placeholder="Např. Podložky pod panty 2 mm – 1 balení, Krytky kartuší – 5 ks"
+                    class="claim-input claim-input-compact w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45 leading-relaxed"
+                  ></textarea>
+                  <div id="withdrawal-goods-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span>Uveďte prosím, jaké zboží vracíte (minimálně 3 znaky).</span>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 3: Refund Amount, Bank Account & Purchase Proof -->
+            <fieldset class="p-6 sm:p-8 border-0 m-0">
+              <legend class="text-xs font-semibold uppercase tracking-wider text-kumi-yellow mb-5 flex items-center gap-2 w-full">
+                <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="5" rx="2"/>
+                  <line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+                <span>3. Vrácení kupní ceny a doklad o koupi</span>
+              </legend>
+
+              <div class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Goods Price -->
+                  <div class="flex flex-col">
+                    <label for="withdrawal-price" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      Kupní cena zboží (Kč) <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                    </label>
+                    <span id="withdrawal-price-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Celková hodnota vraceného zboží v Kč, např. 1290.
+                    </span>
+                    <input
+                      type="text"
+                      id="withdrawal-price"
+                      name="Kupní cena zboží (Kč)"
+                      required
+                      maxlength="30"
+                      inputmode="decimal"
+                      pattern="^[0-9]+([.,][0-9]{1,2})?(\s*Kč)?$"
+                      enterkeyhint="next"
+                      aria-describedby="withdrawal-price-hint"
+                      data-error="withdrawal-price-error"
+                      placeholder="1290"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                    <div id="withdrawal-price-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Zadejte prosím částku v Kč (např. 1290 nebo 1290,50).</span>
+                    </div>
+                  </div>
+
+                  <!-- Shipping Cost (Optional) -->
+                  <div class="flex flex-col">
+                    <label for="withdrawal-shipping" class="text-sm font-semibold text-kumi-ivory mb-1">
+                      Poštovné k vrácení (Kč) <span class="text-xs font-normal text-kumi-ivory/65">(volitelné)</span>
+                    </label>
+                    <span id="withdrawal-shipping-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                      Vyplňte při vrácení celé objednávky (např. 89).
+                    </span>
+                    <input
+                      type="text"
+                      id="withdrawal-shipping"
+                      name="Poštovné k vrácení (Kč)"
+                      maxlength="30"
+                      inputmode="decimal"
+                      pattern="^([0-9]+([.,][0-9]{1,2})?(\s*Kč)?)?$"
+                      enterkeyhint="next"
+                      aria-describedby="withdrawal-shipping-hint"
+                      data-error="withdrawal-shipping-error"
+                      placeholder="0"
+                      class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                    />
+                    <div id="withdrawal-shipping-error" class="claim-error-msg items-start gap-1.5">
+                      <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                      <span>Zadejte prosím platnou částku v Kč, nebo pole nechte prázdné.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bank Account Number -->
+                <div class="flex flex-col">
+                  <label for="withdrawal-iban" class="text-sm font-semibold text-kumi-ivory mb-1">
+                    Číslo bankovního účtu pro vrácení peněz <span class="text-kumi-yellow" aria-hidden="true">*</span>
+                  </label>
+                  <span id="withdrawal-iban-hint" class="text-xs text-kumi-ivory/75 mb-1.5">
+                    Např. 123456789/0800 nebo IBAN. Peníze vracíme nejpozději do 14 dnů od odstoupení.
+                  </span>
+                  <input
+                    type="text"
+                    id="withdrawal-iban"
+                    name="Číslo bankovního účtu"
+                    required
+                    minlength="6"
+                    maxlength="40"
+                    autocorrect="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    enterkeyhint="done"
+                    aria-describedby="withdrawal-iban-hint"
+                    data-error="withdrawal-iban-error"
+                    placeholder="123456789/0800"
+                    class="claim-input w-full rounded-xl bg-kumi-brown/75 border px-3.5 py-2.5 text-kumi-ivory placeholder:text-kumi-ivory/45"
+                  />
+                  <div id="withdrawal-iban-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span>Zadejte prosím platné číslo bankovního účtu (alespoň 6 znaků).</span>
+                  </div>
+                </div>
+
+                <!-- Optional Attachment: Proof of Purchase -->
+                <div class="flex flex-col">
+                  <label for="withdrawal-files" class="text-sm font-semibold text-kumi-ivory mb-1">
+                    Příloha – doklad o koupi / faktura <span class="text-xs font-normal text-kumi-ivory/65">(volitelné)</span>
+                  </label>
+                  <span id="withdrawal-files-hint" class="text-xs text-kumi-ivory/75 mb-2">
+                    Můžete přiložit kopii dokladu o koupi. Max. 5 souborů, celkem do 5 MB (PDF, JPG, PNG, WebP).
+                  </span>
+                  <input
+                    type="file"
+                    id="withdrawal-files"
+                    name="attachment"
+                    accept="image/*,.pdf"
+                    multiple
+                    aria-describedby="withdrawal-files-hint"
+                    data-error="withdrawal-files-error"
+                    class="claim-file-input w-full rounded-xl bg-kumi-brown/75 border px-3 py-2 text-kumi-ivory/90 cursor-pointer"
+                  />
+                  <div id="withdrawal-files-error" class="claim-error-msg items-start gap-1.5">
+                    <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                    <span id="withdrawal-files-error-text">Zkontrolujte prosím vybrané přílohy (max. 5 souborů, celkem do 5 MB).</span>
+                  </div>
+                  <ul id="withdrawal-file-list" class="hidden mt-3 space-y-2" aria-label="Vybrané přílohy k odstoupení"></ul>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 4: Statutory Declaration, VOP Consent & Submit -->
+            <div class="p-6 sm:p-8 bg-kumi-brown/35 space-y-5">
+
+              <!-- Statutory Declaration Box -->
+              <div class="rounded-xl bg-kumi-brownDark/75 border border-white/15 p-4 text-xs sm:text-sm text-kumi-ivory/85 leading-relaxed">
+                <p class="font-semibold text-kumi-yellow text-xs uppercase tracking-wider mb-1.5">
+                  Text prohlášení o odstoupení od smlouvy
+                </p>
+                <p>
+                  Na základě ust. § 1829 odst. 1 ve spojení s ust. § 1818 zákona č. 89/2012 Sb., občanský zákoník, využívám svého zákonného práva a odstupuji od kupní smlouvy uzavřené prostřednictvím internetového obchodu <strong class="text-kumi-ivory">kumidilna.cz</strong>, která se týká výše uvedeného zboží, jež prodávajícímu zasílám zpět, a zároveň žádám o poukázání kupní ceny (a případného poštovného) na výše uvedený bankovní účet nejpozději do 14 dnů od doručení tohoto odstoupení (nejdříve však po obdržení vráceného zboží nebo prokázání jeho odeslání zpět dle čl. 5.5 VOP).
+                </p>
+              </div>
+
+              <!-- Required Consent Checkbox with Link to VOP -->
+              <div class="claim-checkbox-wrap rounded-xl bg-kumi-brown/75 border border-white/20 p-4 transition-colors">
+                <div class="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="withdrawal-consent"
+                    name="Potvrzení odstoupení a VOP"
+                    value="Ano"
+                    required
+                    data-error="withdrawal-consent-error"
+                    class="mt-0.5 w-5 h-5 shrink-0 cursor-pointer"
+                  />
+                  <label for="withdrawal-consent" class="text-sm text-kumi-ivory/90 leading-relaxed cursor-pointer">
+                    Potvrzuji odeslání oznámení o odstoupení od kupní smlouvy, seznámil(a) jsem se se
+                    <a
+                      href="vseobecne-obchodni-podminky.pdf"
+                      target="_blank"
+                      rel="noopener"
+                      class="text-kumi-yellow hover:text-kumi-yellowHover font-semibold underline underline-offset-4"
+                    >Všeobecnými obchodními podmínkami (PDF)</a>
+                    a souhlasím se zpracováním uvedených údajů za účelem vyřízení odstoupení.
+                    <span class="text-kumi-yellow font-bold" aria-hidden="true">*</span>
+                  </label>
+                </div>
+                <div id="withdrawal-consent-error" class="claim-error-msg items-start gap-1.5 pl-8">
+                  <span role="img" aria-label="Chyba" class="shrink-0">⚠</span>
+                  <span>Před odesláním potvrďte odstoupení a seznámení s Všeobecnými obchodními podmínkami.</span>
+                </div>
+              </div>
+
+              <!-- Submission Error Alert -->
+              <div id="withdrawal-submit-error" role="alert" class="hidden rounded-xl bg-red-950/75 border border-red-400/60 p-4 text-sm text-red-100 space-y-3">
+                <div class="flex items-start gap-2.5">
+                  <span role="img" aria-label="Chyba" class="shrink-0 text-red-300 font-bold">⚠</span>
+                  <div>
+                    <p class="font-semibold text-red-100">
+                      Odeslání se bohužel nepodařilo.
+                    </p>
+                    <p class="text-xs sm:text-sm text-red-200/90 mt-1 leading-relaxed">
+                      Zkuste prosím formulář odeslat znovu, nebo nám oznámení o odstoupení pošlete přímo e-mailem (text předvyplníme za vás).
+                    </p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pl-6">
+                  <a
+                    id="withdrawal-mailto-fallback"
+                    href="mailto:podpora@kumidilna.cz?subject=Odstoupen%C3%AD%20od%20kupn%C3%AD%20smlouvy%20%7C%20KUMI"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown font-bold text-xs sm:text-sm transition-colors"
+                  >
+                    <span>Odeslat odstoupení e-mailem</span>
+                  </a>
+                  <a
+                    href="tel:+420734395526"
+                    class="text-xs sm:text-sm text-kumi-ivory hover:text-kumi-yellow underline underline-offset-4"
+                  >
+                    +420 734 395 526
+                  </a>
+                </div>
+              </div>
+
+              <!-- Submit Action -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <p class="text-xs text-kumi-ivory/70 leading-relaxed">
+                  Odstoupení odesíláte na <strong class="text-kumi-ivory/90 font-semibold">podpora@kumidilna.cz</strong> – přijetí vám bezodkladně potvrdíme e-mailem.
+                </p>
+                <button
+                  type="submit"
+                  id="withdrawal-submit-btn"
+                  class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[48px] rounded-xl bg-kumi-yellow hover:bg-kumi-yellowHover active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed text-kumi-brown font-bold text-base shadow-lg shadow-black/25 transition-all duration-150 cursor-pointer shrink-0"
+                >
+                  <svg id="withdrawal-submit-icon" class="w-5 h-5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                  <svg id="withdrawal-submit-spinner" class="hidden w-5 h-5 shrink-0 animate-spin" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3.5"></circle>
+                    <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                  </svg>
+                  <span id="withdrawal-submit-label">Odeslat odstoupení od smlouvy</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Confirmation Panel (Shown after successful submission) -->
+        <div id="withdrawal-success" class="hidden rounded-2xl bg-kumi-brownDark/90 border border-white/10 shadow-2xl overflow-hidden divide-y divide-white/10">
+          <div class="p-6 sm:p-8 flex flex-col items-center text-center">
+            <div class="relative mb-5 flex items-center justify-center">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-xl border-2 border-kumi-yellow/35">
+                <img
+                  src="KUMI%20logo_full.png"
+                  alt="KUMI"
+                  class="w-full h-full object-cover select-none block"
+                />
+              </div>
+              <div class="-bottom-2 -right-2 absolute w-9 h-9 rounded-xl bg-kumi-yellow text-kumi-brown shadow-lg border-2 border-kumi-brownDark flex items-center justify-center" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </div>
+            </div>
+
+            <h3 id="withdrawal-success-heading" tabindex="-1" class="text-2xl sm:text-3xl font-bold text-kumi-ivory tracking-tight mb-2.5 focus:outline-none">
+              Odstoupení od smlouvy bylo odesláno
+            </h3>
+            <p class="text-sm sm:text-base text-kumi-ivory/80 max-w-md leading-relaxed">
+              Vaše oznámení o odstoupení jsme přijali. Bez zbytečného odkladu vám zašleme písemné potvrzení na zadaný e-mail.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 bg-kumi-brown/40">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-kumi-yellow mb-4">
+              Jak postupovat dál?
+            </h4>
+            <ol class="space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 shrink-0 rounded-lg bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow font-bold text-xs flex items-center justify-center mt-0.5">1</span>
+                <div>
+                  <div class="font-semibold text-kumi-ivory">Potvrzení přijetí e-mailem</div>
+                  <p class="text-kumi-ivory/75 text-xs sm:text-sm leading-relaxed">Přijetí oznámení vám potvrdíme e-mailem v souladu s § 1830 odst. 2 občanského zákoníku.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 shrink-0 rounded-lg bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow font-bold text-xs flex items-center justify-center mt-0.5">2</span>
+                <div>
+                  <div class="font-semibold text-kumi-ivory">Zaslání zboží zpět do 14 dnů</div>
+                  <p class="text-kumi-ivory/75 text-xs sm:text-sm leading-relaxed">Zboží bezpečně zabalte (uveďte číslo objednávky) a odešlete na adresu <strong class="text-kumi-ivory">Bc. Filip Kubík, Kuňovice 22, 257 65 Kuňovice</strong>. Náklady na vrácení hradí kupující (čl. 5.4 VOP).</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 shrink-0 rounded-lg bg-kumi-yellow/15 border border-kumi-yellow/35 text-kumi-yellow font-bold text-xs flex items-center justify-center mt-0.5">3</span>
+                <div>
+                  <div class="font-semibold text-kumi-ivory">Vrácení peněz na váš účet</div>
+                  <p class="text-kumi-ivory/75 text-xs sm:text-sm leading-relaxed">Kupní cenu vrátíme nejpozději do 14 dnů od odstoupení, nejdříve však po doručení zboží nebo prokázání jeho odeslání zpět (čl. 5.5 VOP).</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="p-6 sm:p-8 flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                id="withdrawal-success-home-btn"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl bg-kumi-yellow hover:bg-kumi-yellowHover text-kumi-brown font-bold text-sm sm:text-base transition-colors cursor-pointer"
+              >
+                <span>Zpět na úvod</span>
+              </button>
+              <button
+                type="button"
+                id="withdrawal-reset-btn"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl border-2 border-kumi-yellow hover:bg-kumi-yellow text-kumi-yellow hover:text-kumi-brown font-bold text-sm sm:text-base transition-colors cursor-pointer"
+              >
+                <span>Odeslat další odstoupení</span>
+              </button>
+            </div>
+            <div class="text-center text-xs text-kumi-ivory/70">
+              Potřebujete něco doplnit? Napište na
+              <a href="mailto:podpora@kumidilna.cz" class="text-kumi-yellow hover:underline underline-offset-4">podpora@kumidilna.cz</a>
+              •
+              <a href="vseobecne-obchodni-podminky.pdf" target="_blank" rel="noopener" class="text-kumi-ivory/85 hover:text-kumi-yellow underline underline-offset-4">Všeobecné obchodní podmínky (PDF)</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE VIEW SWITCHING, FORMS & ACCESSIBLE VALIDATION SCRIPT      -->
   <!-- ===================================================================== -->
   <script>
     const VIEW_TITLES = {
@@ -1483,6 +2288,8 @@
       contact: 'Kontakt a fakturační údaje | KUMI',
       claim: 'Reklamační formulář | KUMI',
       claimSubmitted: 'Reklamace odeslána | KUMI',
+      withdrawal: 'Odstoupení od kupní smlouvy | KUMI',
+      withdrawalSubmitted: 'Odstoupení od smlouvy odesláno | KUMI',
     };
 
     const VIEW_HASHES = {
@@ -1490,49 +2297,51 @@
       catalog: '#katalog',
       contact: '#kontakt',
       claim: '#reklamace',
+      withdrawal: '#odstoupeni',
     };
 
-    // Toggle between claim form and confirmation panel
-    function setClaimSubmittedState(isSubmitted) {
-      const formCard = document.getElementById('claim-form-card');
-      const successCard = document.getElementById('claim-success');
-      const scrollContainer = document.getElementById('claim-scroll-container');
+    // Toggle between a form card and its confirmation panel
+    function setFormViewSubmittedState(prefix, titleActive, titleSubmitted, isSubmitted) {
+      const formCard = document.getElementById(`${prefix}-form-card`);
+      const successCard = document.getElementById(`${prefix}-success`);
+      const scrollContainer = document.getElementById(`${prefix}-scroll-container`);
       if (!formCard || !successCard) return;
 
       if (isSubmitted) {
         formCard.classList.add('hidden');
         successCard.classList.remove('hidden');
-        document.title = VIEW_TITLES.claimSubmitted;
+        document.title = titleSubmitted;
         if (scrollContainer) scrollContainer.scrollTop = 0;
-        const successHeading = document.getElementById('claim-success-heading');
+        const successHeading = document.getElementById(`${prefix}-success-heading`);
         if (successHeading) successHeading.focus();
       } else {
         successCard.classList.add('hidden');
         formCard.classList.remove('hidden');
-        document.title = VIEW_TITLES.claim;
+        document.title = titleActive;
         if (scrollContainer) scrollContainer.scrollTop = 0;
       }
     }
 
-    // View Switching with URL Hash Support (#objednavka / #katalog / #kontakt / #reklamace)
+    // View Switching with URL Hash Support (#objednavka / #katalog / #kontakt / #reklamace / #odstoupeni)
     function switchView(viewName, options = {}) {
       const { skipHistory = false, submitted = false } = options;
-      const landing = document.getElementById('view-landing');
-      const order = document.getElementById('view-order');
-      const catalog = document.getElementById('view-catalog');
-      const contact = document.getElementById('view-contact');
-      const claim = document.getElementById('view-claim');
+      const views = {
+        landing: document.getElementById('view-landing'),
+        order: document.getElementById('view-order'),
+        catalog: document.getElementById('view-catalog'),
+        contact: document.getElementById('view-contact'),
+        claim: document.getElementById('view-claim'),
+        withdrawal: document.getElementById('view-withdrawal'),
+      };
 
-      landing.classList.add('hidden');
-      order.classList.add('hidden');
-      catalog.classList.add('hidden');
-      contact.classList.add('hidden');
-      if (claim) claim.classList.add('hidden');
+      Object.values(views).forEach((el) => {
+        if (el) el.classList.add('hidden');
+      });
 
       let targetUrl = window.location.pathname;
 
-      if (viewName === 'order') {
-        order.classList.remove('hidden');
+      if (viewName === 'order' && views.order) {
+        views.order.classList.remove('hidden');
         const mobileOverlay = document.getElementById('order-mobile-overlay');
         if (mobileOverlay) {
           mobileOverlay.classList.remove('hidden');
@@ -1542,24 +2351,32 @@
         if (typeof Tally !== 'undefined') {
           Tally.loadEmbeds();
         }
-      } else if (viewName === 'catalog') {
-        catalog.classList.remove('hidden');
+      } else if (viewName === 'catalog' && views.catalog) {
+        views.catalog.classList.remove('hidden');
         targetUrl = VIEW_HASHES.catalog;
         document.title = VIEW_TITLES.catalog;
-      } else if (viewName === 'contact') {
-        contact.classList.remove('hidden');
+      } else if (viewName === 'contact' && views.contact) {
+        views.contact.classList.remove('hidden');
         targetUrl = VIEW_HASHES.contact;
         document.title = VIEW_TITLES.contact;
-      } else if (viewName === 'claim' && claim) {
-        claim.classList.remove('hidden');
-        setClaimSubmittedState(submitted);
+      } else if (viewName === 'claim' && views.claim) {
+        views.claim.classList.remove('hidden');
+        setFormViewSubmittedState('claim', VIEW_TITLES.claim, VIEW_TITLES.claimSubmitted, submitted);
         targetUrl = submitted ? '#reklamace-odeslano' : VIEW_HASHES.claim;
         if (!submitted) {
-          const claimHeading = document.getElementById('claim-heading');
-          if (claimHeading) claimHeading.focus({ preventScroll: true });
+          const heading = document.getElementById('claim-heading');
+          if (heading) heading.focus({ preventScroll: true });
         }
-      } else {
-        landing.classList.remove('hidden');
+      } else if (viewName === 'withdrawal' && views.withdrawal) {
+        views.withdrawal.classList.remove('hidden');
+        setFormViewSubmittedState('withdrawal', VIEW_TITLES.withdrawal, VIEW_TITLES.withdrawalSubmitted, submitted);
+        targetUrl = submitted ? '#odstoupeni-odeslano' : VIEW_HASHES.withdrawal;
+        if (!submitted) {
+          const heading = document.getElementById('withdrawal-heading');
+          if (heading) heading.focus({ preventScroll: true });
+        }
+      } else if (views.landing) {
+        views.landing.classList.remove('hidden');
         document.title = VIEW_TITLES.landing;
       }
 
@@ -1584,6 +2401,10 @@
         switchView('claim', { skipHistory: true, submitted: true });
       } else if (hash === '#reklamace' || hash === '#claim') {
         switchView('claim', { skipHistory: true });
+      } else if (hash === '#odstoupeni-odeslano') {
+        switchView('withdrawal', { skipHistory: true, submitted: true });
+      } else if (hash === '#odstoupeni' || hash === '#withdrawal') {
+        switchView('withdrawal', { skipHistory: true });
       } else {
         switchView('landing', { skipHistory: true });
       }
@@ -1602,49 +2423,58 @@
       });
     }
 
-    // Claim form accessible validation, attachment management, and AJAX submission
-    function initClaimForm() {
-      const form = document.getElementById('claim-form');
+    // Single centralized polite live region for form error announcements
+    const liveAnnouncer = (() => {
+      let node = null;
+      let timer;
+      let activeField = null;
+
+      const ensureNode = () => {
+        if (!node) {
+          node = document.createElement('div');
+          node.setAttribute('aria-live', 'polite');
+          node.classList.add('visually-hidden');
+          document.body.append(node);
+        }
+        return node;
+      };
+
+      const spokenText = (el) => {
+        const copy = el.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+        copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+      };
+
+      const announce = (text, sourceEl = null) => {
+        const region = ensureNode();
+        clearTimeout(timer);
+        region.textContent = '';
+        activeField = sourceEl;
+        timer = setTimeout(() => {
+          region.textContent = text;
+        }, 500);
+      };
+
+      const clearIfActive = (sourceEl) => {
+        if (activeField === sourceEl && node) {
+          clearTimeout(timer);
+          node.textContent = '';
+        }
+      };
+
+      return { announce, clearIfActive, spokenText };
+    })();
+
+    // Reusable accessible validation, attachment manager & FormSubmit AJAX handler
+    function setupManagedForm(config) {
+      const form = document.getElementById(config.formId);
       if (!form) return;
 
       const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
       const dirtyState = new WeakMap();
       const flagged = new WeakSet();
       const announced = new WeakSet();
-
-      // Single polite live region for post-interaction validation announcements
-      const announcer = document.createElement('div');
-      announcer.setAttribute('aria-live', 'polite');
-      announcer.classList.add('visually-hidden');
-      document.body.append(announcer);
-      let announceTimer;
-      let announcedField;
-
-      const spokenText = (node) => {
-        const copy = node.cloneNode(true);
-        copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
-        copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
-        return copy.textContent.replace(/\s+/g, ' ').trim();
-      };
-
-      const announceText = (text, sourceEl = null) => {
-        clearTimeout(announceTimer);
-        announcer.textContent = '';
-        announcedField = sourceEl;
-        announceTimer = setTimeout(() => {
-          announcer.textContent = text;
-        }, 500);
-      };
-
-      const announceError = (el) => {
-        const errorId = el.dataset.error;
-        if (!errorId) return;
-        const errorEl = document.getElementById(errorId);
-        if (!errorEl) return;
-        const labelEl = el.labels?.[0];
-        const prefix = labelEl ? `${spokenText(labelEl)}: ` : '';
-        announceText(prefix + spokenText(errorEl), el);
-      };
 
       const linkError = (el, shown) => {
         const errorId = el.dataset.error;
@@ -1657,12 +2487,21 @@
         else el.removeAttribute('aria-describedby');
       };
 
+      const announceError = (el) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const errorEl = document.getElementById(errorId);
+        if (!errorEl) return;
+        const labelEl = el.labels?.[0];
+        const prefix = labelEl ? `${liveAnnouncer.spokenText(labelEl)}: ` : '';
+        liveAnnouncer.announce(prefix + liveAnnouncer.spokenText(errorEl), el);
+      };
+
       const syncRadioGroup = (radio) => {
         const group = radio.closest('.claim-field-group');
         if (!group) return;
         const radios = Array.from(group.querySelectorAll(`input[type="radio"][name="${CSS.escape(radio.name)}"]`));
-        const anyChecked = radios.some((r) => r.checked);
-        if (anyChecked) {
+        if (radios.some((r) => r.checked)) {
           group.classList.remove('is-group-invalid');
           radios.forEach((r) => {
             r.classList.remove('user-invalid-fallback');
@@ -1705,24 +2544,21 @@
           linkError(el, false);
           flagged.delete(el);
           announced.delete(el);
-          if (announcedField === el) {
-            clearTimeout(announceTimer);
-            announcer.textContent = '';
-          }
+          liveAnnouncer.clearIfActive(el);
         }
       };
 
-      // Initialize every form control at aria-invalid="false"
       form.querySelectorAll('input, select, textarea').forEach((el) => {
         if (el.type !== 'hidden') {
           el.setAttribute('aria-invalid', 'false');
         }
       });
 
-      // Clear fallback error styling on input as soon as the value becomes valid
       form.addEventListener('input', (e) => {
         const el = e.target;
         if (!el.matches?.('input, textarea') || el.type === 'file') return;
+        if (config.onFieldUpdate) config.onFieldUpdate(el, syncAria);
+
         const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
         state.hasInteracted = true;
         dirtyState.set(el, state);
@@ -1735,10 +2571,11 @@
         syncAria(el);
       });
 
-      // Validate on blur after user interaction
       form.addEventListener('blur', (e) => {
         const el = e.target;
         if (!el.matches?.('input, select, textarea') || el.type === 'file') return;
+        if (config.onFieldUpdate) config.onFieldUpdate(el, syncAria);
+
         const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
         state.hasBlurred = true;
         dirtyState.set(el, state);
@@ -1749,11 +2586,12 @@
         syncAria(el, true);
       }, true);
 
-      // Update checkboxes & radios on change
       form.addEventListener('change', (e) => {
         const el = e.target;
-        if (!el.matches?.('input[type="checkbox"], input[type="radio"]')) return;
-        if (el.type === 'checkbox') {
+        if (!el.matches?.('input[type="checkbox"], input[type="radio"], input[type="date"]')) return;
+        if (config.onFieldUpdate) config.onFieldUpdate(el, syncAria);
+
+        if (el.type === 'checkbox' || el.type === 'date') {
           el.classList.toggle('user-invalid-fallback', !el.validity.valid);
         } else if (el.type === 'radio') {
           syncRadioGroup(el);
@@ -1764,9 +2602,9 @@
       // ----- Attachment Management (max 5 files, max 5 MB total) -----
       const MAX_FILES = 5;
       const MAX_TOTAL_BYTES = 5 * 1024 * 1024;
-      const fileInput = document.getElementById('claim-files');
-      const fileListEl = document.getElementById('claim-file-list');
-      const fileErrorTextEl = document.getElementById('claim-files-error-text');
+      const fileInput = document.getElementById(config.fileInputId);
+      const fileListEl = document.getElementById(config.fileListId);
+      const fileErrorTextEl = document.getElementById(config.fileErrorTextId);
       let selectedFiles = [];
 
       const formatFileSize = (bytes) => {
@@ -1782,7 +2620,7 @@
           fileInput.classList.add('user-invalid-fallback');
           fileInput.setAttribute('aria-invalid', 'true');
           linkError(fileInput, true);
-          announceText(`Chyba příloh: ${message}`, fileInput);
+          liveAnnouncer.announce(`Chyba příloh: ${message}`, fileInput);
         } else {
           fileInput.classList.remove('user-invalid-fallback');
           fileInput.setAttribute('aria-invalid', 'false');
@@ -1873,68 +2711,35 @@
         });
       }
 
-      // ----- Mailto Fallback Builder -----
-      const buildMailtoHref = () => {
-        const name = document.getElementById('claim-name')?.value.trim() || '';
-        const company = document.getElementById('claim-company')?.value.trim() || '';
-        const email = document.getElementById('claim-email')?.value.trim() || '';
-        const phone = document.getElementById('claim-phone')?.value.trim() || '';
-        const orderNo = document.getElementById('claim-order-number')?.value.trim() || '';
-        const product = document.getElementById('claim-product')?.value.trim() || '';
-        const reason = form.querySelector('input[name="Důvod reklamace"]:checked')?.value || '';
-        const resolution = form.querySelector('input[name="Požadovaný způsob vyřízení"]:checked')?.value || '';
-        const description = document.getElementById('claim-description')?.value.trim() || '';
-
-        const subject = `Reklamace objednávky ${orderNo || '(bez čísla)'} | KUMI`;
-        const lines = [
-          'Dobrý den,',
-          '',
-          'zasílám reklamaci zboží:',
-          `Jméno a příjmení: ${name}`,
-          company ? `Firma / IČO: ${company}` : null,
-          `E-mail: ${email}`,
-          `Telefon: ${phone}`,
-          `Číslo objednávky / faktury: ${orderNo}`,
-          `Reklamovaný produkt a počet ks: ${product}`,
-          `Důvod reklamace: ${reason}`,
-          `Požadovaný způsob vyřízení: ${resolution}`,
-          '',
-          'Popis závady:',
-          description,
-          '',
-          selectedFiles.length ? '(Poznámka: prosím přiložte fotografie závady přímo k tomuto e-mailu.)' : null,
-        ].filter((line) => line !== null);
-
-        return `mailto:filip@kumidilna.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-      };
-
-      // ----- Form Submission (AJAX multipart/form-data to FormSubmit.co) -----
-      const submitBtn = document.getElementById('claim-submit-btn');
-      const submitIcon = document.getElementById('claim-submit-icon');
-      const submitSpinner = document.getElementById('claim-submit-spinner');
-      const submitLabel = document.getElementById('claim-submit-label');
-      const submitErrorBox = document.getElementById('claim-submit-error');
-      const mailtoFallbackLink = document.getElementById('claim-mailto-fallback');
+      // ----- Submission & Reset -----
+      const submitBtn = document.getElementById(config.submitBtnId);
+      const submitIcon = document.getElementById(config.submitIconId);
+      const submitSpinner = document.getElementById(config.submitSpinnerId);
+      const submitLabel = document.getElementById(config.submitLabelId);
+      const submitErrorBox = document.getElementById(config.submitErrorBoxId);
+      const mailtoFallbackLink = document.getElementById(config.mailtoFallbackId);
 
       const setSubmitting = (isSubmitting) => {
         if (!submitBtn) return;
         submitBtn.disabled = isSubmitting;
         if (submitIcon) submitIcon.classList.toggle('hidden', isSubmitting);
         if (submitSpinner) submitSpinner.classList.toggle('hidden', !isSubmitting);
-        if (submitLabel) submitLabel.textContent = isSubmitting ? 'Odesílám reklamaci…' : 'Odeslat reklamaci';
+        if (submitLabel) submitLabel.textContent = isSubmitting ? config.busyLabel : config.idleLabel;
       };
 
-      const resetClaimFormState = () => {
+      const resetState = () => {
         form.reset();
         selectedFiles = [];
         syncNativeFileInput();
         renderFileList();
         setFileError('');
         if (submitErrorBox) submitErrorBox.classList.add('hidden');
+        if (config.onReset) config.onReset();
 
         form.querySelectorAll('.claim-field-group').forEach((g) => g.classList.remove('is-group-invalid'));
         form.querySelectorAll('input, select, textarea').forEach((el) => {
           el.classList.remove('user-invalid-fallback');
+          if (el.setCustomValidity) el.setCustomValidity('');
           dirtyState.delete(el);
           flagged.delete(el);
           announced.delete(el);
@@ -1949,14 +2754,14 @@
         e.preventDefault();
         if (submitErrorBox) submitErrorBox.classList.add('hidden');
 
-        // Trim whitespace-only values in required text inputs/textareas before validation
         form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach((el) => {
           if (el.required && el.value.trim() === '') {
             el.value = '';
           }
         });
 
-        // Validate every control and highlight all errors on failed submit
+        if (config.beforeValidate) config.beforeValidate();
+
         const invalidControls = [];
         const checkedRadioGroups = new Set();
 
@@ -2003,25 +2808,22 @@
           return;
         }
 
-        // Prepare multipart FormData (unique file keys so multiple attachments are never overwritten)
         const formData = new FormData(form);
-        const orderNo = document.getElementById('claim-order-number')?.value.trim() || '';
-        formData.set('_subject', orderNo ? `Nová reklamace (${orderNo}) | KUMI` : 'Nová reklamace | KUMI');
+        formData.set('_subject', config.getSubject());
         formData.delete('attachment');
         selectedFiles.forEach((file, idx) => {
           const fieldName = idx === 0 ? 'attachment' : `attachment_${idx + 1}`;
           formData.append(fieldName, file, file.name);
         });
 
-        // Update mailto fallback right before sending in case of network error
         if (mailtoFallbackLink) {
-          mailtoFallbackLink.href = buildMailtoHref();
+          mailtoFallbackLink.href = config.buildMailto(selectedFiles.length);
         }
 
         setSubmitting(true);
 
         try {
-          const response = await fetch('https://formsubmit.co/ajax/filip@kumidilna.cz', {
+          const response = await fetch(`https://formsubmit.co/ajax/${config.recipientEmail}`, {
             method: 'POST',
             body: formData,
             headers: {
@@ -2038,14 +2840,13 @@
 
           const isSuccess = response.ok && result.success !== false && result.success !== 'false';
           if (isSuccess) {
-            resetClaimFormState();
-            setClaimSubmittedState(true);
-            window.history.replaceState({ view: 'claim', submitted: true }, '', '#reklamace-odeslano');
+            resetState();
+            config.onSuccess();
           } else {
             throw new Error(result.message || 'Server odmítl požadavek.');
           }
         } catch (err) {
-          console.error('Claim form submission failed:', err);
+          console.error(`${config.formId} submission failed:`, err);
           if (submitErrorBox) {
             submitErrorBox.classList.remove('hidden');
             submitErrorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2055,27 +2856,193 @@
         }
       });
 
-      // Confirmation view actions
-      const homeBtn = document.getElementById('claim-success-home-btn');
+      const homeBtn = document.getElementById(config.homeBtnId);
       if (homeBtn) {
         homeBtn.addEventListener('click', () => switchView('landing'));
       }
 
-      const resetBtn = document.getElementById('claim-reset-btn');
+      const resetBtn = document.getElementById(config.resetBtnId);
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
-          resetClaimFormState();
-          setClaimSubmittedState(false);
-          window.history.replaceState({ view: 'claim', submitted: false }, '', VIEW_HASHES.claim);
-          const firstField = document.getElementById('claim-name');
-          if (firstField) firstField.focus();
+          resetState();
+          config.onResetView();
         });
       }
     }
 
+    function initForms() {
+      // 1. Complaint Form (#reklamace)
+      setupManagedForm({
+        formId: 'claim-form',
+        recipientEmail: 'reklamace@kumidilna.cz',
+        fileInputId: 'claim-files',
+        fileListId: 'claim-file-list',
+        fileErrorTextId: 'claim-files-error-text',
+        submitBtnId: 'claim-submit-btn',
+        submitIconId: 'claim-submit-icon',
+        submitSpinnerId: 'claim-submit-spinner',
+        submitLabelId: 'claim-submit-label',
+        submitErrorBoxId: 'claim-submit-error',
+        mailtoFallbackId: 'claim-mailto-fallback',
+        homeBtnId: 'claim-success-home-btn',
+        resetBtnId: 'claim-reset-btn',
+        idleLabel: 'Odeslat reklamaci',
+        busyLabel: 'Odesílám reklamaci…',
+        getSubject: () => {
+          const orderNo = document.getElementById('claim-order-number')?.value.trim() || '';
+          return orderNo ? `Nová reklamace (${orderNo}) | KUMI` : 'Nová reklamace | KUMI';
+        },
+        buildMailto: (fileCount) => {
+          const form = document.getElementById('claim-form');
+          const name = document.getElementById('claim-name')?.value.trim() || '';
+          const company = document.getElementById('claim-company')?.value.trim() || '';
+          const email = document.getElementById('claim-email')?.value.trim() || '';
+          const phone = document.getElementById('claim-phone')?.value.trim() || '';
+          const orderNo = document.getElementById('claim-order-number')?.value.trim() || '';
+          const product = document.getElementById('claim-product')?.value.trim() || '';
+          const reason = form?.querySelector('input[name="Důvod reklamace"]:checked')?.value || '';
+          const resolution = form?.querySelector('input[name="Požadovaný způsob vyřízení"]:checked')?.value || '';
+          const description = document.getElementById('claim-description')?.value.trim() || '';
+
+          const subject = `Reklamace objednávky ${orderNo || '(bez čísla)'} | KUMI`;
+          const lines = [
+            'Dobrý den,',
+            '',
+            'zasílám reklamaci zboží:',
+            `Jméno a příjmení: ${name}`,
+            company ? `Firma / IČO: ${company}` : null,
+            `E-mail: ${email}`,
+            `Telefon: ${phone}`,
+            `Číslo objednávky / faktury: ${orderNo}`,
+            `Reklamovaný produkt a počet ks: ${product}`,
+            `Důvod reklamace: ${reason}`,
+            `Požadovaný způsob vyřízení: ${resolution}`,
+            '',
+            'Popis závady:',
+            description,
+            '',
+            fileCount ? '(Poznámka: prosím přiložte fotografie závady přímo k tomuto e-mailu.)' : null,
+          ].filter((line) => line !== null);
+
+          return `mailto:reklamace@kumidilna.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        },
+        onSuccess: () => {
+          setFormViewSubmittedState('claim', VIEW_TITLES.claim, VIEW_TITLES.claimSubmitted, true);
+          window.history.replaceState({ view: 'claim', submitted: true }, '', '#reklamace-odeslano');
+        },
+        onResetView: () => {
+          setFormViewSubmittedState('claim', VIEW_TITLES.claim, VIEW_TITLES.claimSubmitted, false);
+          window.history.replaceState({ view: 'claim', submitted: false }, '', VIEW_HASHES.claim);
+          const firstField = document.getElementById('claim-name');
+          if (firstField) firstField.focus();
+        },
+      });
+
+      // 2. Contract Withdrawal Form (#odstoupeni)
+      const orderDateInput = document.getElementById('withdrawal-order-date');
+      const receivedDateInput = document.getElementById('withdrawal-received-date');
+      const receivedDateErrorText = document.getElementById('withdrawal-received-date-error-text');
+
+      const syncWithdrawalDates = (syncAriaFn) => {
+        if (!orderDateInput || !receivedDateInput || !receivedDateErrorText) return;
+        const orderVal = orderDateInput.value;
+        const receivedVal = receivedDateInput.value;
+
+        // Pure ISO YYYY-MM-DD comparison avoids timezone drift
+        if (orderVal && receivedVal && receivedVal < orderVal) {
+          receivedDateInput.setCustomValidity('Datum převzetí nemůže být dřívější než datum objednání.');
+          receivedDateErrorText.textContent = 'Datum převzetí zboží nemůže být dřívější než datum objednání.';
+        } else {
+          receivedDateInput.setCustomValidity('');
+          receivedDateErrorText.textContent = 'Vyberte prosím datum převzetí zboží.';
+        }
+
+        if (syncAriaFn && receivedVal) {
+          receivedDateInput.classList.toggle('user-invalid-fallback', !receivedDateInput.validity.valid);
+          syncAriaFn(receivedDateInput, false);
+        }
+      };
+
+      setupManagedForm({
+        formId: 'withdrawal-form',
+        recipientEmail: 'podpora@kumidilna.cz',
+        fileInputId: 'withdrawal-files',
+        fileListId: 'withdrawal-file-list',
+        fileErrorTextId: 'withdrawal-files-error-text',
+        submitBtnId: 'withdrawal-submit-btn',
+        submitIconId: 'withdrawal-submit-icon',
+        submitSpinnerId: 'withdrawal-submit-spinner',
+        submitLabelId: 'withdrawal-submit-label',
+        submitErrorBoxId: 'withdrawal-submit-error',
+        mailtoFallbackId: 'withdrawal-mailto-fallback',
+        homeBtnId: 'withdrawal-success-home-btn',
+        resetBtnId: 'withdrawal-reset-btn',
+        idleLabel: 'Odeslat odstoupení od smlouvy',
+        busyLabel: 'Odesílám odstoupení…',
+        onFieldUpdate: (el, syncAriaFn) => {
+          if (el === orderDateInput || el === receivedDateInput) {
+            syncWithdrawalDates(syncAriaFn);
+          }
+        },
+        beforeValidate: () => syncWithdrawalDates(null),
+        onReset: () => {
+          if (receivedDateErrorText) {
+            receivedDateErrorText.textContent = 'Vyberte prosím datum převzetí zboží.';
+          }
+        },
+        getSubject: () => {
+          const orderNo = document.getElementById('withdrawal-order-number')?.value.trim() || '';
+          return orderNo ? `Odstoupení od kupní smlouvy (${orderNo}) | KUMI` : 'Odstoupení od kupní smlouvy | KUMI';
+        },
+        buildMailto: (fileCount) => {
+          const name = document.getElementById('withdrawal-name')?.value.trim() || '';
+          const address = document.getElementById('withdrawal-address')?.value.trim() || '';
+          const email = document.getElementById('withdrawal-email')?.value.trim() || '';
+          const phone = document.getElementById('withdrawal-phone')?.value.trim() || '';
+          const orderNo = document.getElementById('withdrawal-order-number')?.value.trim() || '';
+          const orderDate = orderDateInput?.value || '';
+          const receivedDate = receivedDateInput?.value || '';
+          const goods = document.getElementById('withdrawal-goods')?.value.trim() || '';
+          const price = document.getElementById('withdrawal-price')?.value.trim() || '';
+          const shipping = document.getElementById('withdrawal-shipping')?.value.trim() || '';
+          const iban = document.getElementById('withdrawal-iban')?.value.trim() || '';
+
+          const subject = `Odstoupení od kupní smlouvy – objednávka ${orderNo || '(bez čísla)'} | KUMI`;
+          const lines = [
+            'Adresát: Bc. Filip Kubík (KUMI), IČO: 23576138, Kuňovice 22, 257 65 Kuňovice',
+            '',
+            'Oznámení o odstoupení od kupní smlouvy',
+            '',
+            `Odesílatel: ${name}`,
+            `Bydliště: ${address}`,
+            `E-mail: ${email}`,
+            phone ? `Telefon: ${phone}` : null,
+            '',
+            `Dne ${orderDate} jsem si na internetových stránkách kumidilna.cz objednal(a) zboží: ${goods}, číslo objednávky ${orderNo}, v hodnotě ${price} Kč. Objednané zboží jsem obdržel(a) dne ${receivedDate}.`,
+            '',
+            `Na základě ust. § 1829 odst. 1 ve spojení s ust. § 1818 zákona č. 89/2012 Sb., občanský zákoník, využívám svého zákonného práva a odstupuji od kupní smlouvy uzavřené prostřednictvím internetu, která se týká výše uvedeného zboží, jež Vám zasílám zpět, a zároveň Vás žádám o poukázání kupní ceny ve výši ${price} Kč${shipping ? ` a ${shipping} Kč za poštovné` : ''} na můj bankovní účet číslo ${iban} nejpozději do 14 dnů od doručení tohoto odstoupení od smlouvy.`,
+            '',
+            fileCount ? '(Poznámka: prosím přiložte doklad o koupi přímo k tomuto e-mailu.)' : null,
+          ].filter((line) => line !== null);
+
+          return `mailto:podpora@kumidilna.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        },
+        onSuccess: () => {
+          setFormViewSubmittedState('withdrawal', VIEW_TITLES.withdrawal, VIEW_TITLES.withdrawalSubmitted, true);
+          window.history.replaceState({ view: 'withdrawal', submitted: true }, '', '#odstoupeni-odeslano');
+        },
+        onResetView: () => {
+          setFormViewSubmittedState('withdrawal', VIEW_TITLES.withdrawal, VIEW_TITLES.withdrawalSubmitted, false);
+          window.history.replaceState({ view: 'withdrawal', submitted: false }, '', VIEW_HASHES.withdrawal);
+          const firstField = document.getElementById('withdrawal-name');
+          if (firstField) firstField.focus();
+        },
+      });
+    }
+
     // Handle initial hash & browser history navigation
     window.addEventListener('DOMContentLoaded', () => {
-      initClaimForm();
+      initForms();
       syncViewFromHash();
     });
 
